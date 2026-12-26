@@ -1,5 +1,10 @@
 import json
-from tqdm import tqdm
+
+try:
+    from tqdm import tqdm
+except ImportError:
+    def tqdm(iterable, **_kwargs):
+        return iterable
 from src.preprocessing import preprocess_text
 
 def build_positional_index(documents, output_path="data/processed/positional_index.json"):
