@@ -3,57 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pencari Lirik Lagu</title>
+  <meta name="color-scheme" content="light" />
+  <title>Stanza · Pencari Lirik Lagu</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23191A1D'/%3E%3Crect x='8.5' y='5.5' width='10.5' height='2.3' rx='1.15' fill='%23FAFAF8'/%3E%3Crect x='5' y='10.85' width='14' height='2.3' rx='1.15' fill='%23FAFAF8'/%3E%3Crect x='5' y='16.2' width='9.5' height='2.3' rx='1.15' fill='%23FAFAF8'/%3E%3Ccircle cx='17.8' cy='17.35' r='1.65' fill='%23FFE6A7'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+  </noscript>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="container" id="page">
-    <header class="search-section">
-      <h1 class="site-title">
-        <a href="/" id="brand-link">Pencari Lirik Lagu</a>
-      </h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" id="brand-link" class="brand" aria-label="Stanza, kembali ke beranda">
+        <svg class="brand-symbol" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="currentColor" />
+          <rect x="8.5" y="5.5" width="10.5" height="2.3" rx="1.15" fill="var(--bg)" />
+          <rect x="5" y="10.85" width="14" height="2.3" rx="1.15" fill="var(--bg)" />
+          <rect x="5" y="16.2" width="9.5" height="2.3" rx="1.15" fill="var(--bg)" />
+          <circle cx="17.8" cy="17.35" r="1.65" fill="var(--accent)" />
+        </svg>
+        <span class="brand-wordmark">Stanza</span>
+      </a>
 
-      <form class="search-form" id="search-form" autocomplete="off">
-        <div class="search-bar">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/>
+      <nav class="header-actions" aria-label="Aksi cepat">
+        <button type="button" id="random-song-btn" class="header-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Lagu Acak</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-shell" id="page">
+    <section class="search-section" id="search-stage" aria-label="Pencarian lagu">
+      <div class="hero-block" id="hero-copy">
+        <h1 class="hero-headline">
+          Ingat liriknya, <span class="headline-accent">lupa lagunya?</span>
+        </h1>
+        <p class="hero-support">
+          Temukan lagu dari potongan lirik, judul, atau nama artis.
+        </p>
+      </div>
+
+      <form class="search-form" id="search-form" role="search" autocomplete="off">
+        <label for="query-input" class="sr-only">Cari lagu dari lirik, judul, atau nama artis</label>
+        <div class="search-bar" id="search-bar">
+          <svg class="search-leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.85" />
+            <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
           </svg>
 
           <input
             type="text"
             id="query-input"
             class="search-input"
-            placeholder="Ketik potongan lirik, judul, atau nama artis..."
-            aria-label="Cari lirik lagu"
+            placeholder="Ketik lirik, judul lagu, atau nama artis..."
+            aria-describedby="search-shortcut-desc"
             autofocus
           />
+          <span id="search-shortcut-desc" class="sr-only">Tekan garis miring untuk fokus ke kolom pencarian dan Enter untuk mencari.</span>
+
+          <kbd class="kbd-hint" id="kbd-hint" aria-hidden="true">/</kbd>
 
           <button
             type="button"
             id="clear-btn"
             class="clear-btn"
-            title="Hapus"
             aria-label="Hapus kata kunci"
+            title="Hapus kata kunci"
             hidden
           >
-            &times;
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
           </button>
 
-          <button type="submit" class="search-submit">Cari</button>
+          <button type="submit" class="search-btn">Cari</button>
         </div>
       </form>
-    </header>
 
-    <main class="results-section" id="results-area" hidden>
-      <p class="results-meta" id="results-meta"></p>
-      <div class="results-list" id="results-list"></div>
-    </main>
-
-    <section class="detail-section" id="detail-area" hidden>
-      <button type="button" class="back-btn" id="back-btn">&larr; Kembali ke hasil pencarian</button>
-      <article class="detail-card" id="detail-card"></article>
+      <div class="suggestions-block" id="prompt-chips" aria-label="Contoh pencarian cepat">
+        <span class="suggestions-prefix">Coba cari</span>
+        <div class="suggestions-list">
+          <button type="button" class="suggestion-chip" data-query="blinded by the lights" aria-label="Cari contoh: blinded by the lights">
+            blinded by the lights
+          </button>
+          <button type="button" class="suggestion-chip" data-query="kita buat menyenangkan" aria-label="Cari contoh: kita buat menyenangkan">
+            kita buat menyenangkan
+          </button>
+          <button type="button" class="suggestion-chip" data-query="blynded lghts" aria-label="Cari contoh dengan typo: blynded lghts">
+            blynded lghts
+          </button>
+          <button type="button" class="suggestion-chip" data-query="touch feel sleep" aria-label="Cari contoh: touch feel sleep">
+            touch feel sleep
+          </button>
+          <button type="button" class="suggestion-chip" data-query="as it was" aria-label="Cari contoh: as it was">
+            as it was
+          </button>
+        </div>
+      </div>
     </section>
-  </div>
+
+    <section class="results-section" id="results-area" aria-labelledby="results-heading" hidden>
+      <div class="results-toolbar">
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter pencarian">
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-scope="all">
+            Semua
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-scope="lyrics">
+            Lirik
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-scope="title">
+            Judul
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-scope="artist">
+            Artis
+          </button>
+        </div>
+
+        <div class="results-status">
+          <h1 class="sr-only" id="results-heading">Hasil pencarian</h1>
+          <p class="results-meta" id="results-meta" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="results-list" id="results-list"></div>
+    </section>
+
+    <section class="detail-section" id="detail-area" aria-label="Detail dan lirik lagu" hidden>
+      <div class="detail-nav">
+        <button type="button" class="back-btn" id="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="back-btn-label">Kembali ke hasil pencarian</span>
+        </button>
+      </div>
+      <article class="detail-sheet" id="detail-card"></article>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <span class="footer-stat" id="corpus-stat">Memuat katalog...</span>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <span class="footer-hint">Tekan <kbd>/</kbd> untuk mencari</span>
+    </div>
+  </footer>
 
   <script src="/app.js"></script>
 </body>

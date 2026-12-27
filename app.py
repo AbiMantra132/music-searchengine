@@ -1,18 +1,26 @@
 import argparse
+import csv
 import json
 import mimetypes
 import os
+import random
+import re
 import time
+import traceback
 from functools import partial
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from src.retrieval import LyricSearchEngine, VALID_MODES
+from src.retrieval import LyricSearchEngine, VALID_MODES, VALID_SCOPES
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 RAW_CSV_PATH = os.path.join(BASE_DIR, "data", "raw", "data.csv")
+_ID_LYRIC_MARKERS = {
+    "aku", "kamu", "yang", "tidak", "bisa", "kita", "dengan",
+    "untuk", "dalam", "hatiku", "cinta", "karena", "adalah", "selalu",
+}
 
 
 def _clean_int(val):
@@ -36,20 +44,32 @@ def load_extra_song_metadata(csv_path=RAW_CSV_PATH, expected_docs=None):
     if not csv_path or not os.path.isfile(csv_path):
         return {}
 
+    text_cols = ["artist name", "song name", "lyrics"]
+    rows = []
+
     try:
         import pandas as pd
+
+        df = pd.read_csv(csv_path)
+        df = df.dropna(subset=text_cols).drop_duplicates().reset_index(drop=True)
+        rows = [row for _, row in df.iterrows()]
     except ImportError:
-        return {}
+        seen = set()
+        with open(csv_path, "r", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                if any(not row.get(col) for col in text_cols):
+                    continue
+                key = tuple(row.values())
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append(row)
 
-    text_cols = ["artist name", "song name", "lyrics"]
-    df = pd.read_csv(csv_path)
-    df = df.dropna(subset=text_cols).drop_duplicates().reset_index(drop=True)
-
-    if expected_docs is not None and len(df) != expected_docs:
+    if expected_docs is not None and len(rows) != expected_docs:
         return {}
 
     extra = {}
-    for doc_id, row in df.iterrows():
+    for doc_id, row in enumerate(rows):
         extra[str(doc_id)] = {
             "peak_position": _clean_int(row.get("pk")),
             "peak_note": _clean_str(row.get("x?")),
@@ -61,12 +81,107 @@ def load_extra_song_metadata(csv_path=RAW_CSV_PATH, expected_docs=None):
     return extra
 
 
-class SearchRequestHandler(BaseHTTPRequestHandler):
-    """Serve static frontend assets and handle /api/search & /api/song endpoints."""
+def _serialize_card_song(doc, extra_metadata):
+    doc_id = str(doc.get("doc_id", ""))
+    meta = doc.get("metadata", {})
+    return {
+        "doc_id": doc.get("doc_id", doc_id),
+        "song_name": meta.get("song name", ""),
+        "artist_name": meta.get("artist name", ""),
+        "chart_info": extra_metadata.get(doc_id, {}),
+    }
 
-    def __init__(self, *args, engine=None, extra_metadata=None, static_dir=STATIC_DIR, **kwargs):
+
+def build_discovery_catalog(engine, extra_metadata=None):
+    """Precompute curated discovery lists from the indexed corpus."""
+    extra_metadata = extra_metadata or {}
+    docs = engine.documents if engine else []
+    if not docs:
+        return {"top_streams": [], "longest_chart": [], "indonesian": []}
+
+    seen_top = set()
+    top_ranked = sorted(
+        docs,
+        key=lambda d: (
+            extra_metadata.get(str(d["doc_id"]), {}).get("total_streams") or 0,
+            -(extra_metadata.get(str(d["doc_id"]), {}).get("peak_position") or 9999),
+        ),
+        reverse=True,
+    )
+    top_streams = []
+    for doc in top_ranked:
+        meta = doc.get("metadata", {})
+        key = (meta.get("song name", "").strip().lower(), meta.get("artist name", "").strip().lower())
+        if key in seen_top:
+            continue
+        seen_top.add(key)
+        top_streams.append(_serialize_card_song(doc, extra_metadata))
+        if len(top_streams) >= 5:
+            break
+
+    seen_long = set()
+    long_ranked = sorted(
+        docs,
+        key=lambda d: (
+            extra_metadata.get(str(d["doc_id"]), {}).get("weeks_on_chart") or 0,
+            extra_metadata.get(str(d["doc_id"]), {}).get("total_streams") or 0,
+        ),
+        reverse=True,
+    )
+    longest_chart = []
+    for doc in long_ranked:
+        meta = doc.get("metadata", {})
+        key = (meta.get("song name", "").strip().lower(), meta.get("artist name", "").strip().lower())
+        if key in seen_long:
+            continue
+        seen_long.add(key)
+        longest_chart.append(_serialize_card_song(doc, extra_metadata))
+        if len(longest_chart) >= 3:
+            break
+
+    indo_candidates = []
+    for doc in docs:
+        lyrics = doc.get("metadata", {}).get("lyrics", "").lower()
+        words = set(re.findall(r"[a-z]+", lyrics))
+        if len(words & _ID_LYRIC_MARKERS) >= 4:
+            streams = extra_metadata.get(str(doc["doc_id"]), {}).get("total_streams") or 0
+            indo_candidates.append((streams, doc))
+
+    indo_candidates.sort(key=lambda item: item[0], reverse=True)
+    seen_indo = set()
+    indonesian = []
+    for _, doc in indo_candidates:
+        meta = doc.get("metadata", {})
+        key = (meta.get("song name", "").strip().lower(), meta.get("artist name", "").strip().lower())
+        if key in seen_indo:
+            continue
+        seen_indo.add(key)
+        indonesian.append(_serialize_card_song(doc, extra_metadata))
+        if len(indonesian) >= 5:
+            break
+
+    return {
+        "top_streams": top_streams,
+        "longest_chart": longest_chart,
+        "indonesian": indonesian,
+    }
+
+
+class SearchRequestHandler(BaseHTTPRequestHandler):
+    """Serve static frontend assets and handle /api/search, /api/song & /api/discover endpoints."""
+
+    def __init__(
+        self,
+        *args,
+        engine=None,
+        extra_metadata=None,
+        discovery_catalog=None,
+        static_dir=STATIC_DIR,
+        **kwargs,
+    ):
         self.engine = engine
         self.extra_metadata = extra_metadata or {}
+        self.discovery_catalog = discovery_catalog
         self.static_dir = os.path.realpath(static_dir)
         super().__init__(*args, **kwargs)
 
@@ -111,6 +226,7 @@ class SearchRequestHandler(BaseHTTPRequestHandler):
         params = parse_qs(query_string)
         query = params.get("q", [""])[0].strip()
         mode = params.get("mode", ["hybrid"])[0].strip().lower()
+        scope = params.get("scope", ["all"])[0].strip().lower()
         allow_fuzzy = params.get("fuzzy", ["true"])[0].lower() != "false"
 
         try:
@@ -128,25 +244,92 @@ class SearchRequestHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if scope not in VALID_SCOPES:
+            self._send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"error": f"Filter '{scope}' tidak valid. Pilihan: {', '.join(VALID_SCOPES)}"},
+            )
+            return
+
         if not query:
             self._send_json(
                 HTTPStatus.OK,
-                {"query": "", "mode": mode, "elapsed_ms": 0.0, "total": 0, "results": []},
+                {
+                    "query": "",
+                    "mode": mode,
+                    "scope": scope,
+                    "elapsed_ms": 0.0,
+                    "total": 0,
+                    "results": [],
+                },
             )
             return
 
         start = time.perf_counter()
-        results = self.engine.search(query, top_k=top_k, mode=mode, allow_fuzzy=allow_fuzzy)
+        results = self.engine.search(
+            query,
+            top_k=top_k,
+            mode=mode,
+            allow_fuzzy=allow_fuzzy,
+            scope=scope,
+        )
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
+
+        enriched_results = []
+        for item in results:
+            entry = dict(item)
+            entry["chart_info"] = self.extra_metadata.get(str(item.get("doc_id", "")), {})
+            enriched_results.append(entry)
 
         self._send_json(
             HTTPStatus.OK,
             {
                 "query": query,
                 "mode": mode,
+                "scope": scope,
+                "fuzzy": allow_fuzzy,
+                "top_k": top_k,
                 "elapsed_ms": elapsed_ms,
-                "total": len(results),
-                "results": results,
+                "total": len(enriched_results),
+                "results": enriched_results,
+            },
+        )
+
+    def _handle_discover(self, query_string):
+        params = parse_qs(query_string)
+        try:
+            count = int(params.get("count", ["5"])[0])
+        except ValueError:
+            count = 5
+        count = max(1, min(count, 10))
+
+        catalog = self.discovery_catalog
+        if catalog is None:
+            catalog = build_discovery_catalog(self.engine, self.extra_metadata)
+
+        docs = self.engine.documents if self.engine else []
+        random_picks = []
+        if docs:
+            sample_size = min(count * 2, len(docs))
+            seen = set()
+            for doc in random.sample(docs, sample_size):
+                meta = doc.get("metadata", {})
+                key = (meta.get("song name", "").strip().lower(), meta.get("artist name", "").strip().lower())
+                if key in seen:
+                    continue
+                seen.add(key)
+                random_picks.append(_serialize_card_song(doc, self.extra_metadata))
+                if len(random_picks) >= count:
+                    break
+
+        self._send_json(
+            HTTPStatus.OK,
+            {
+                "num_docs": self.engine.num_docs if self.engine else 0,
+                "top_streams": catalog.get("top_streams", []),
+                "longest_chart": catalog.get("longest_chart", []),
+                "indonesian": catalog.get("indonesian", []),
+                "random_picks": random_picks,
             },
         )
 
@@ -174,28 +357,42 @@ class SearchRequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
-        if parsed.path == "/api/search":
-            self._handle_search(parsed.query)
-        elif parsed.path == "/api/song":
-            self._handle_song_detail(parsed.query)
-        elif parsed.path == "/api/health":
+        try:
+            if parsed.path == "/api/search":
+                self._handle_search(parsed.query)
+            elif parsed.path == "/api/song":
+                self._handle_song_detail(parsed.query)
+            elif parsed.path == "/api/discover":
+                self._handle_discover(parsed.query)
+            elif parsed.path == "/api/health":
+                self._send_json(
+                    HTTPStatus.OK,
+                    {"status": "ok", "num_docs": self.engine.num_docs if self.engine else 0},
+                )
+            else:
+                self._serve_static(parsed.path)
+        except Exception:
+            traceback.print_exc()
             self._send_json(
-                HTTPStatus.OK,
-                {"status": "ok", "num_docs": self.engine.num_docs if self.engine else 0},
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+                {"error": "Terjadi kesalahan internal pada server."},
             )
-        else:
-            self._serve_static(parsed.path)
 
     def log_message(self, format, *args):
-        print(f"[HTTP] {self.address_string()} - {format % args}")
+        try:
+            print(f"[HTTP] {self.address_string()} - {format % args}")
+        except OSError:
+            pass
 
 
 def create_server(engine, host="127.0.0.1", port=8000, static_dir=STATIC_DIR, extra_metadata=None):
     """Create a configured ThreadingHTTPServer bound to the given search engine."""
+    discovery_catalog = build_discovery_catalog(engine, extra_metadata)
     handler_cls = partial(
         SearchRequestHandler,
         engine=engine,
         extra_metadata=extra_metadata,
+        discovery_catalog=discovery_catalog,
         static_dir=static_dir,
     )
     return ThreadingHTTPServer((host, port), handler_cls)

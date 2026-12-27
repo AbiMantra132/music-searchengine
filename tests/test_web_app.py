@@ -28,8 +28,16 @@ class TestWebApp(unittest.TestCase):
         with self.opener.open(f"{self.base_url}/") as resp:
             self.assertEqual(resp.status, 200)
             html = resp.read().decode("utf-8")
-            self.assertIn("Pencari Lirik Lagu", html)
+            self.assertIn("Stanza", html)
             self.assertIn("/app.js", html)
+
+    def test_api_discover_returns_catalog(self):
+        with self.opener.open(f"{self.base_url}/api/discover?count=3") as resp:
+            self.assertEqual(resp.status, 200)
+            data = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(data["num_docs"], 5)
+            self.assertGreaterEqual(len(data["top_streams"]), 1)
+            self.assertEqual(len(data["random_picks"]), 3)
 
     def test_api_health(self):
         with self.opener.open(f"{self.base_url}/api/health") as resp:
@@ -57,6 +65,17 @@ class TestWebApp(unittest.TestCase):
     def test_api_search_invalid_mode_returns_400(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.opener.open(f"{self.base_url}/api/search?q=lights&mode=badmode")
+        self.assertEqual(ctx.exception.code, 400)
+
+    def test_api_search_scope_filter_and_validation(self):
+        with self.opener.open(f"{self.base_url}/api/search?q=coldplay&scope=artist") as resp:
+            self.assertEqual(resp.status, 200)
+            data = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(data["scope"], "artist")
+            self.assertEqual(data["results"][0]["song_name"], "Yellow")
+
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.opener.open(f"{self.base_url}/api/search?q=lights&scope=badscope")
         self.assertEqual(ctx.exception.code, 400)
 
     def test_static_path_traversal_blocked(self):

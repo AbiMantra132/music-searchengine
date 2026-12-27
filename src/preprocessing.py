@@ -52,6 +52,8 @@ except Exception:
         """Compact standard Porter stemmer for offline environments without nltk."""
 
         def _cons(self, word, i):
+            if i < 0:
+                i += len(word)
             ch = word[i]
             if ch in "aeiou":
                 return False

@@ -22,6 +22,7 @@ FIELD_PRIORITY_WEIGHTS = {
 }
 
 VALID_MODES = ("hybrid", "bm25", "phrase", "proximity", "fuzzy")
+VALID_SCOPES = ("all", "lyrics", "title", "artist")
 
 
 def levenshtein_distance(a, b):
@@ -437,10 +438,34 @@ class LyricSearchEngine:
             snippet = snippet + "..."
         return snippet
 
-    def search(self, query, top_k=10, mode="hybrid", weights=None, allow_fuzzy=True, deduplicate=True):
-        """Search songs matching a lyric query using the selected retrieval mode."""
+    def _matches_lyrics_text(self, doc, raw_query_words, matched_terms):
+        """Check whether at least one query word or matched stem occurs in the lyrics text."""
+        lyrics = (doc.get("metadata", {}).get("lyrics") or "").lower()
+        if not lyrics:
+            return False
+        for word in raw_query_words:
+            if len(word) >= 2 and word in lyrics:
+                return True
+        for term in matched_terms:
+            if len(term) >= 2 and term in lyrics:
+                return True
+        return False
+
+    def search(
+        self,
+        query,
+        top_k=10,
+        mode="hybrid",
+        weights=None,
+        allow_fuzzy=True,
+        deduplicate=True,
+        scope="all",
+    ):
+        """Search songs matching a lyric query using the selected retrieval mode and scope."""
         if mode not in VALID_MODES:
             raise ValueError(f"Unsupported mode '{mode}'. Choose from {VALID_MODES}.")
+        if scope not in VALID_SCOPES:
+            raise ValueError(f"Unsupported scope '{scope}'. Choose from {VALID_SCOPES}.")
 
         raw_query_words = clean_tokens_raw(query)
         raw_query_str = " ".join(raw_query_words)
@@ -455,7 +480,7 @@ class LyricSearchEngine:
         use_fuzzy = allow_fuzzy or mode == "fuzzy"
         slots = self._resolve_query_slots(query_terms, allow_fuzzy=use_fuzzy)
         candidates = self._collect_candidates(slots)
-        if mode == "hybrid" and raw_query_words:
+        if (mode == "hybrid" or scope in ("title", "artist")) and raw_query_words:
             candidates.update(self._collect_field_candidates(raw_query_words, raw_query_str, slots))
 
         if not candidates:
@@ -517,7 +542,25 @@ class LyricSearchEngine:
                 + FIELD_PRIORITY_WEIGHTS["lyrics"] * s_lyrics_hybrid
             ) / field_denom
 
-            if mode == "hybrid":
+            if scope == "title":
+                if s_title == 0.0:
+                    continue
+                primary_score = s_title
+            elif scope == "artist":
+                if s_artist == 0.0:
+                    continue
+                primary_score = s_artist
+            elif scope == "lyrics":
+                if s_lyrics_hybrid == 0.0:
+                    continue
+                primary_score = s_lyrics_hybrid if mode == "hybrid" else (
+                    s_bm25 if mode == "bm25" else (
+                        s_phrase if mode == "phrase" else (
+                            s_proximity if mode == "proximity" else s_fuzzy
+                        )
+                    )
+                )
+            elif mode == "hybrid":
                 primary_score = s_hybrid
             elif mode == "bm25":
                 primary_score = s_bm25
@@ -541,6 +584,9 @@ class LyricSearchEngine:
                 for cand, _ in slot
                 if doc_id in self.positional_index.get(cand, {})
             ]
+
+            if scope == "lyrics" and not self._matches_lyrics_text(doc, raw_query_words, matched_terms):
+                continue
 
             results.append({
                 "doc_id": doc.get("doc_id", doc_id),

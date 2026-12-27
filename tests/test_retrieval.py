@@ -120,6 +120,23 @@ class TestLyricSearchEngine(unittest.TestCase):
         self.assertTrue(res)
         self.assertEqual(res[0]["song_name"], "As It Was")
 
+    def test_preprocess_y_initial_words_no_index_error(self):
+        tokens = preprocess_text("yore yule yaye yake yite")
+        self.assertEqual(len(tokens), 5)
+
+    def test_scope_filtering(self):
+        title_res = self.engine.search("yellow", scope="title")
+        self.assertEqual([r["song_name"] for r in title_res], ["Yellow"])
+
+        artist_res = self.engine.search("coldplay", scope="artist")
+        self.assertEqual([r["song_name"] for r in artist_res], ["Yellow"])
+
+        lyrics_res = self.engine.search("magnet", scope="lyrics")
+        self.assertEqual([r["song_name"] for r in lyrics_res], ["Shape of You"])
+
+        with self.assertRaises(ValueError):
+            self.engine.search("lights", scope="unknown")
+
 
 if __name__ == "__main__":
     unittest.main()
