@@ -62,7 +62,7 @@
         </p>
       </div>
 
-      <form class="search-form" id="search-form" role="search" autocomplete="off">
+      <form class="search-form" id="search-form" role="search" autocomplete="off" novalidate>
         <label for="query-input" class="sr-only">Cari lagu dari lirik, judul, atau nama artis</label>
         <div class="search-bar" id="search-bar">
           <svg class="search-leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -73,9 +73,12 @@
           <input
             type="text"
             id="query-input"
+            name="q"
             class="search-input"
             placeholder="Ketik lirik, judul lagu, atau nama artis..."
+            aria-invalid="false"
             aria-describedby="search-shortcut-desc"
+            data-error="search-validation-msg"
             autofocus
           />
           <span id="search-shortcut-desc" class="sr-only">Tekan garis miring untuk fokus ke kolom pencarian dan Enter untuk mencari.</span>
@@ -97,6 +100,7 @@
 
           <button type="submit" class="search-btn">Cari</button>
         </div>
+        <p id="search-validation-msg" class="search-validation" role="alert" hidden></p>
       </form>
 
       <div class="suggestions-block" id="prompt-chips" aria-label="Contoh pencarian cepat">
@@ -123,7 +127,7 @@
 
     <section class="results-section" id="results-area" aria-labelledby="results-heading" hidden>
       <div class="results-toolbar">
-        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter pencarian">
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter bidang pencarian">
           <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-scope="all">
             Semua
           </button>
@@ -138,10 +142,31 @@
           </button>
         </div>
 
-        <div class="results-status">
-          <h1 class="sr-only" id="results-heading">Hasil pencarian</h1>
-          <p class="results-meta" id="results-meta" aria-live="polite"></p>
+        <div class="results-controls" aria-label="Pengaturan model ranking dan jumlah hasil">
+          <div class="control-group">
+            <label for="mode-select" class="control-label">Model</label>
+            <select id="mode-select" name="mode" class="control-select">
+              <option value="hybrid" selected>Hybrid</option>
+              <option value="bm25">BM25</option>
+              <option value="phrase">Phrase</option>
+              <option value="proximity">Proximity</option>
+              <option value="fuzzy">Fuzzy</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="topk-select" class="control-label">Top-K</label>
+            <select id="topk-select" name="top_k" class="control-select">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+            </select>
+          </div>
         </div>
+      </div>
+
+      <div class="results-subbar">
+        <h1 class="sr-only" id="results-heading">Hasil pencarian</h1>
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
       </div>
 
       <div class="results-list" id="results-list"></div>
@@ -163,6 +188,8 @@
   <footer class="site-footer" id="site-footer">
     <div class="footer-inner">
       <span class="footer-stat" id="corpus-stat">Memuat katalog...</span>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <span class="footer-model" id="model-stat">Model: Hybrid (BM25 + Phrase + Proximity + Fuzzy)</span>
       <span class="footer-sep" aria-hidden="true">&middot;</span>
       <span class="footer-hint">Tekan <kbd>/</kbd> untuk mencari</span>
     </div>

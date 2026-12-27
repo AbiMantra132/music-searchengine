@@ -1,0 +1,17 @@
+=== RINGKASAN PEMBANGUNAN INDEKS STANZA ===
+Waktu (UTC)           : 2026-12-27T15:58:43.311731+00:00
+Commit Git            : b16f4ba
+Python                : 3.12.10
+Baris CSV mentah      : 8058
+Baris kosong dibuang  : 16
+Duplikat baris dibuang: 0
+Duplikat lagu dibuang : 240
+Total dokumen final   : 7802
+Total kata unik       : 52029
+Total trigram unik    : 8905
+Rata-rata panjang doc : 240.94 token
+Durasi total indexing : 192.714 detik (ingest=4.545s, pos=184.569s, tri=2.173s, stats=1.427s)
+Waktu reload dari disk: 1099.39 ms
+Ukuran total indeks   : 77.48 MB
+Peak memory (Python)  : 189.40 MB
+Verifikasi trace doc 0: 'Blinding Lights' -> query 'Blinding Lights' -> top-1 doc_id=0 (skor=0.7365)

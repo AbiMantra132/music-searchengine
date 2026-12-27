@@ -1,0 +1,181 @@
+model,mode,allow_fuzzy,query_id,category,query,relevant_count,retrieved_count,top1_doc_id,top1_song,top1_score,latency_ms,precision@1,recall@1,mrr@1,ndcg@1,hit@1,precision@3,recall@3,mrr@3,ndcg@3,hit@3,precision@5,recall@5,mrr@5,ndcg@5,hit@5,precision@10,recall@10,mrr@10,ndcg@10,hit@10
+bm25,bm25,False,Q01,exact_phrase,blinded by the lights,2,10,3516,San Holo - Light,13.6179,30.12,0.0,0.0,0.0,0.0,0.0,0.3333,0.5,0.3333,0.3066,1.0,0.2,0.5,0.3333,0.3066,1.0,0.2,1.0,0.3333,0.4838,1.0
+bm25,bm25,False,Q02,exact_phrase,the club isnt the best place to find a lover,1,10,7518,Red Hot Chili Peppers - The Getaway,14.3152,70.87,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q03,exact_phrase,weight of the world on your shoulders,1,10,1631,Zedd - Happy Now,16.5864,26.14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q04,exact_phrase,take me back to the night we met,1,10,29,Lord Huron - The Night We Met,15.7179,120.84,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q05,exact_phrase,belum ada satu bulan ku yakin,1,10,1931,Bernadya - Satu Bulan,69.3358,1.77,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q06,exact_phrase,perjalanan melintasi kota ini,1,10,1431,Nadhif Basalamah - kota ini tak sama tanpamu,47.03,1.11,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q07,partial_proximity,vacuum cleaner cortina coffee,1,10,13,Arctic Monkeys - I Wanna Be Yours,44.9786,2.4,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q08,partial_proximity,dentists dark conversations green,1,10,20,Vance Joy - Riptide,20.8711,21.02,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q09,partial_proximity,achilles hercules spiderman batman,1,10,28,The Chainsmokers - Something Just Like This,21.7169,0.99,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q10,partial_proximity,strawberries summer berries wonderful,1,10,27,Harry Styles - Watermelon Sugar,29.7024,20.48,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q11,partial_proximity,daffodils string cold care,1,10,17,Tom Odell - Another Love,21.1512,33.48,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q12,partial_proximity,mentari terbenam lesung pipi rindu,1,8,1989,Raim Laode - Lesung Pipi,59.0024,0.32,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q13,typo_fuzzy,blynded lghts,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q14,typo_fuzzy,sweter weathr californa,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q15,typo_fuzzy,beleiver fird tirred,1,10,1537,TINI - Cupido,10.7824,0.77,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q16,typo_fuzzy,espreso slep swet,1,0,,EMPTY,0.0,0.06,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q17,typo_fuzzy,countng stras losng slep,1,10,6603,Apache 207 - Sie ruft,11.4896,0.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q18,typo_fuzzy,bergma smpai selmanya,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q19,title_artist,as it was,1,0,,EMPTY,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q20,title_artist,all of me,2,0,,EMPTY,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25,bm25,False,Q21,title_artist,birds of a feather,1,10,6,Billie Eilish - BIRDS OF A FEATHER,17.7102,3.62,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q22,title_artist,die with a smile,1,10,2554,Martin Garrix - High On Life,10.9223,25.95,0.0,0.0,0.0,0.0,0.0,0.3333,1.0,0.5,0.6309,1.0,0.2,1.0,0.5,0.6309,1.0,0.1,1.0,0.5,0.6309,1.0
+bm25,bm25,False,Q23,title_artist,coldplay yellow,1,10,15,Coldplay - Yellow,17.3868,3.52,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q24,title_artist,fourtwnty mangu,1,1,1312,Fourtwnty - Mangu,20.7081,0.14,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q25,ambiguous_hard,stay,7,10,4283,BTS - Stay Gold,4.7468,22.87,0.0,0.0,0.0,0.0,0.0,0.3333,0.1429,0.5,0.2961,1.0,0.4,0.2857,0.5,0.3452,1.0,0.4,0.5714,0.5,0.4541,1.0
+bm25,bm25,False,Q26,ambiguous_hard,perfect,3,10,3170,Lady Gaga - Perfect Illusion,7.9914,5.64,0.0,0.0,0.0,0.0,0.0,0.3333,0.3333,0.3333,0.2346,1.0,0.2,0.3333,0.3333,0.2346,1.0,0.1,0.3333,0.3333,0.2346,1.0
+bm25,bm25,False,Q27,ambiguous_hard,hello,2,10,216,Nirvana - Smells Like Teen Spirit,9.9718,2.12,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,0.5,0.25,0.2641,1.0,0.1,0.5,0.25,0.2641,1.0
+bm25,bm25,False,Q28,ambiguous_hard,memories,2,10,123,Maroon 5 - Memories,8.5256,4.15,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+bm25,bm25,False,Q29,ambiguous_hard,fever dream quiet night,1,10,6860,Lorde - Sober,17.3144,55.51,0.0,0.0,0.0,0.0,0.0,0.3333,1.0,0.3333,0.5,1.0,0.2,1.0,0.3333,0.5,1.0,0.1,1.0,0.3333,0.5,1.0
+bm25,bm25,False,Q30,ambiguous_hard,losing sleep dreaming things,1,10,22,OneRepublic - Counting Stars,18.8356,75.5,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q01,exact_phrase,blinded by the lights,2,5,0,The Weeknd - Blinding Lights,1.0,6.79,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,0.9197,1.0,0.4,1.0,1.0,0.9197,1.0,0.2,1.0,1.0,0.9197,1.0
+phrase,phrase,False,Q02,exact_phrase,the club isnt the best place to find a lover,1,8,1,Ed Sheeran - Shape of You,0.3333,20.16,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q03,exact_phrase,weight of the world on your shoulders,1,8,21,Jung Kook - Seven,1.0,10.88,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q04,exact_phrase,take me back to the night we met,1,10,29,Lord Huron - The Night We Met,1.0,56.11,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q05,exact_phrase,belum ada satu bulan ku yakin,1,2,1931,Bernadya - Satu Bulan,1.0,0.69,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q06,exact_phrase,perjalanan melintasi kota ini,1,1,1431,Nadhif Basalamah - kota ini tak sama tanpamu,1.0,0.29,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q07,partial_proximity,vacuum cleaner cortina coffee,1,1,13,Arctic Monkeys - I Wanna Be Yours,0.25,0.84,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q08,partial_proximity,dentists dark conversations green,1,1,20,Vance Joy - Riptide,0.25,5.48,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q09,partial_proximity,achilles hercules spiderman batman,1,0,,EMPTY,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q10,partial_proximity,strawberries summer berries wonderful,1,1,27,Harry Styles - Watermelon Sugar,0.25,5.74,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q11,partial_proximity,daffodils string cold care,1,0,,EMPTY,0.0,7.97,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q12,partial_proximity,mentari terbenam lesung pipi rindu,1,1,1989,Raim Laode - Lesung Pipi,0.2,0.21,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q13,typo_fuzzy,blynded lghts,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q14,typo_fuzzy,sweter weathr californa,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q15,typo_fuzzy,beleiver fird tirred,1,0,,EMPTY,0.0,0.22,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q16,typo_fuzzy,espreso slep swet,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q17,typo_fuzzy,countng stras losng slep,1,0,,EMPTY,0.0,0.21,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q18,typo_fuzzy,bergma smpai selmanya,1,0,,EMPTY,0.0,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q19,title_artist,as it was,1,0,,EMPTY,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q20,title_artist,all of me,2,0,,EMPTY,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+phrase,phrase,False,Q21,title_artist,birds of a feather,1,10,6,Billie Eilish - BIRDS OF A FEATHER,1.0,1.16,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q22,title_artist,die with a smile,1,1,7,Lady Gaga - Die With A Smile,1.0,7.92,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q23,title_artist,coldplay yellow,1,1,15,Coldplay - Yellow,1.0,0.82,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q24,title_artist,fourtwnty mangu,1,1,1312,Fourtwnty - Mangu,1.0,0.07,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q25,ambiguous_hard,stay,7,10,846,Kygo - Stay,1.0,15.55,1.0,0.1429,1.0,1.0,1.0,1.0,0.4286,1.0,1.0,1.0,1.0,0.7143,1.0,1.0,1.0,0.7,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q26,ambiguous_hard,perfect,3,10,1370,One Direction - Perfect,1.0,4.03,1.0,0.3333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,1.0,0.3,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q27,ambiguous_hard,hello,2,10,387,Adele - Hello,1.0,2.11,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q28,ambiguous_hard,memories,2,10,123,Maroon 5 - Memories,1.0,3.82,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+phrase,phrase,False,Q29,ambiguous_hard,fever dream quiet night,1,7,1604,Alex Warren - FEVER DREAM,0.25,17.99,0.0,0.0,0.0,0.0,0.0,0.3333,1.0,0.5,0.6309,1.0,0.2,1.0,0.5,0.6309,1.0,0.1,1.0,0.5,0.6309,1.0
+phrase,phrase,False,Q30,ambiguous_hard,losing sleep dreaming things,1,10,22,OneRepublic - Counting Stars,1.0,23.59,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q01,exact_phrase,blinded by the lights,2,10,0,The Weeknd - Blinding Lights,1.0,9.21,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,0.9197,1.0,0.4,1.0,1.0,0.9197,1.0,0.2,1.0,1.0,0.9197,1.0
+proximity,proximity,False,Q02,exact_phrase,the club isnt the best place to find a lover,1,10,1,Ed Sheeran - Shape of You,0.8333,32.9,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q03,exact_phrase,weight of the world on your shoulders,1,10,21,Jung Kook - Seven,1.0,10.53,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q04,exact_phrase,take me back to the night we met,1,10,29,Lord Huron - The Night We Met,1.0,107.62,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q05,exact_phrase,belum ada satu bulan ku yakin,1,10,1931,Bernadya - Satu Bulan,1.0,0.96,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q06,exact_phrase,perjalanan melintasi kota ini,1,4,1431,Nadhif Basalamah - kota ini tak sama tanpamu,1.0,0.81,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q07,partial_proximity,vacuum cleaner cortina coffee,1,1,13,Arctic Monkeys - I Wanna Be Yours,0.3636,0.7,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q08,partial_proximity,dentists dark conversations green,1,10,20,Vance Joy - Riptide,0.3636,10.21,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q09,partial_proximity,achilles hercules spiderman batman,1,1,28,The Chainsmokers - Something Just Like This,0.2812,0.37,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q10,partial_proximity,strawberries summer berries wonderful,1,10,27,Harry Styles - Watermelon Sugar,0.3636,5.6,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q11,partial_proximity,daffodils string cold care,1,10,17,Tom Odell - Another Love,0.5714,10.61,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q12,partial_proximity,mentari terbenam lesung pipi rindu,1,1,1989,Raim Laode - Lesung Pipi,0.3846,0.21,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q13,typo_fuzzy,blynded lghts,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q14,typo_fuzzy,sweter weathr californa,1,0,,EMPTY,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q15,typo_fuzzy,beleiver fird tirred,1,0,,EMPTY,0.0,0.22,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q16,typo_fuzzy,espreso slep swet,1,0,,EMPTY,0.0,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q17,typo_fuzzy,countng stras losng slep,1,0,,EMPTY,0.0,0.21,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q18,typo_fuzzy,bergma smpai selmanya,1,0,,EMPTY,0.0,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q19,title_artist,as it was,1,0,,EMPTY,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q20,title_artist,all of me,2,0,,EMPTY,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+proximity,proximity,False,Q21,title_artist,birds of a feather,1,10,6,Billie Eilish - BIRDS OF A FEATHER,1.0,1.15,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q22,title_artist,die with a smile,1,10,7,Lady Gaga - Die With A Smile,1.0,9.85,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q23,title_artist,coldplay yellow,1,1,15,Coldplay - Yellow,1.0,0.91,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q24,title_artist,fourtwnty mangu,1,1,1312,Fourtwnty - Mangu,1.0,0.11,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q25,ambiguous_hard,stay,7,10,846,Kygo - Stay,1.0,18.41,1.0,0.1429,1.0,1.0,1.0,1.0,0.4286,1.0,1.0,1.0,1.0,0.7143,1.0,1.0,1.0,0.7,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q26,ambiguous_hard,perfect,3,10,1370,One Direction - Perfect,1.0,4.56,1.0,0.3333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,1.0,0.3,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q27,ambiguous_hard,hello,2,10,387,Adele - Hello,1.0,2.82,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q28,ambiguous_hard,memories,2,10,123,Maroon 5 - Memories,1.0,4.24,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q29,ambiguous_hard,fever dream quiet night,1,10,24,Taylor Swift - Cruel Summer,0.8,27.76,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+proximity,proximity,False,Q30,ambiguous_hard,losing sleep dreaming things,1,10,22,OneRepublic - Counting Stars,1.0,39.38,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q01,exact_phrase,blinded by the lights,2,10,0,The Weeknd - Blinding Lights,1.0,26.05,1.0,0.5,1.0,1.0,1.0,0.3333,0.5,1.0,0.6131,1.0,0.2,0.5,1.0,0.6131,1.0,0.2,1.0,1.0,0.8316,1.0
+fuzzy,fuzzy,True,Q02,exact_phrase,the club isnt the best place to find a lover,1,10,1,Ed Sheeran - Shape of You,0.8333,89.11,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q03,exact_phrase,weight of the world on your shoulders,1,10,21,Jung Kook - Seven,1.0,32.24,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q04,exact_phrase,take me back to the night we met,1,10,29,Lord Huron - The Night We Met,1.0,140.83,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q05,exact_phrase,belum ada satu bulan ku yakin,1,10,1931,Bernadya - Satu Bulan,1.0,1.62,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q06,exact_phrase,perjalanan melintasi kota ini,1,10,1431,Nadhif Basalamah - kota ini tak sama tanpamu,1.0,1.14,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q07,partial_proximity,vacuum cleaner cortina coffee,1,10,13,Arctic Monkeys - I Wanna Be Yours,1.0,2.78,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q08,partial_proximity,dentists dark conversations green,1,10,20,Vance Joy - Riptide,1.0,21.35,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q09,partial_proximity,achilles hercules spiderman batman,1,10,28,The Chainsmokers - Something Just Like This,0.75,1.05,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q10,partial_proximity,strawberries summer berries wonderful,1,10,27,Harry Styles - Watermelon Sugar,1.0,19.06,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q11,partial_proximity,daffodils string cold care,1,10,17,Tom Odell - Another Love,1.0,27.66,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q12,partial_proximity,mentari terbenam lesung pipi rindu,1,8,1989,Raim Laode - Lesung Pipi,1.0,0.41,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q13,typo_fuzzy,blynded lghts,1,10,0,The Weeknd - Blinding Lights,0.8,39.93,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q14,typo_fuzzy,sweter weathr californa,1,10,3,The Neighbourhood - Sweater Weather,0.8714,17.99,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q15,typo_fuzzy,beleiver fird tirred,1,10,1537,TINI - Cupido,0.3333,24.96,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+fuzzy,fuzzy,True,Q16,typo_fuzzy,espreso slep swet,1,10,18,Sabrina Carpenter - Espresso,0.825,91.95,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q17,typo_fuzzy,countng stras losng slep,1,10,7801,Handsome Ghost - Steps,0.5786,156.23,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+fuzzy,fuzzy,True,Q18,typo_fuzzy,bergma smpai selmanya,1,10,1991,Nadhif Basalamah - bergema sampai selamanya,0.8598,17.13,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q19,title_artist,as it was,1,0,,EMPTY,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+fuzzy,fuzzy,True,Q20,title_artist,all of me,2,0,,EMPTY,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+fuzzy,fuzzy,True,Q21,title_artist,birds of a feather,1,10,6,Billie Eilish - BIRDS OF A FEATHER,1.0,4.66,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q22,title_artist,die with a smile,1,10,7,Lady Gaga - Die With A Smile,1.0,28.42,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q23,title_artist,coldplay yellow,1,10,15,Coldplay - Yellow,1.0,2.78,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q24,title_artist,fourtwnty mangu,1,1,1312,Fourtwnty - Mangu,1.0,0.09,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q25,ambiguous_hard,stay,7,10,846,Kygo - Stay,1.0,16.13,1.0,0.1429,1.0,1.0,1.0,1.0,0.4286,1.0,1.0,1.0,1.0,0.7143,1.0,1.0,1.0,0.7,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q26,ambiguous_hard,perfect,3,10,1370,One Direction - Perfect,1.0,3.56,1.0,0.3333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,1.0,0.3,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q27,ambiguous_hard,hello,2,10,387,Adele - Hello,1.0,2.35,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q28,ambiguous_hard,memories,2,10,123,Maroon 5 - Memories,1.0,3.06,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q29,ambiguous_hard,fever dream quiet night,1,10,24,Taylor Swift - Cruel Summer,1.0,52.62,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+fuzzy,fuzzy,True,Q30,ambiguous_hard,losing sleep dreaming things,1,10,22,OneRepublic - Counting Stars,1.0,78.49,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q01,exact_phrase,blinded by the lights,2,10,0,The Weeknd - Blinding Lights,0.6568,32.9,1.0,0.5,1.0,1.0,1.0,0.3333,0.5,1.0,0.6131,1.0,0.2,0.5,1.0,0.6131,1.0,0.2,1.0,1.0,0.8316,1.0
+hybrid_no_fuzzy,hybrid,False,Q02,exact_phrase,the club isnt the best place to find a lover,1,10,1,Ed Sheeran - Shape of You,0.1398,73.47,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q03,exact_phrase,weight of the world on your shoulders,1,10,21,Jung Kook - Seven,0.1771,33.83,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q04,exact_phrase,take me back to the night we met,1,10,29,Lord Huron - The Night We Met,0.3258,127.19,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q05,exact_phrase,belum ada satu bulan ku yakin,1,10,1931,Bernadya - Satu Bulan,0.263,8.21,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q06,exact_phrase,perjalanan melintasi kota ini,1,10,1431,Nadhif Basalamah - kota ini tak sama tanpamu,0.3258,7.6,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q07,partial_proximity,vacuum cleaner cortina coffee,1,10,13,Arctic Monkeys - I Wanna Be Yours,0.1298,9.21,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q08,partial_proximity,dentists dark conversations green,1,10,20,Vance Joy - Riptide,0.1298,27.41,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q09,partial_proximity,achilles hercules spiderman batman,1,10,28,The Chainsmokers - Something Just Like This,0.1024,7.4,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q10,partial_proximity,strawberries summer berries wonderful,1,10,27,Harry Styles - Watermelon Sugar,0.1298,23.77,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q11,partial_proximity,daffodils string cold care,1,10,17,Tom Odell - Another Love,0.1201,43.67,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q12,partial_proximity,mentari terbenam lesung pipi rindu,1,8,1989,Raim Laode - Lesung Pipi,0.1993,9.75,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q13,typo_fuzzy,blynded lghts,1,0,,EMPTY,0.0,7.16,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_no_fuzzy,hybrid,False,Q14,typo_fuzzy,sweter weathr californa,1,0,,EMPTY,0.0,5.91,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_no_fuzzy,hybrid,False,Q15,typo_fuzzy,beleiver fird tirred,1,10,1537,TINI - Cupido,0.0816,7.14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_no_fuzzy,hybrid,False,Q16,typo_fuzzy,espreso slep swet,1,0,,EMPTY,0.0,5.69,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_no_fuzzy,hybrid,False,Q17,typo_fuzzy,countng stras losng slep,1,10,6603,Apache 207 - Sie ruft,0.0798,7.71,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_no_fuzzy,hybrid,False,Q18,typo_fuzzy,bergma smpai selmanya,1,0,,EMPTY,0.0,5.15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_no_fuzzy,hybrid,False,Q19,title_artist,as it was,1,1,2,Harry Styles - As It Was,0.5319,4.79,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q20,title_artist,all of me,2,2,4203,21 Savage - all of me,0.5319,4.63,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q21,title_artist,birds of a feather,1,10,6,Billie Eilish - BIRDS OF A FEATHER,0.7447,10.26,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q22,title_artist,die with a smile,1,10,7,Lady Gaga - Die With A Smile,0.7419,33.92,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q23,title_artist,coldplay yellow,1,10,15,Coldplay - Yellow,0.3801,10.53,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q24,title_artist,fourtwnty mangu,1,1,1312,Fourtwnty - Mangu,0.3801,6.71,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q25,ambiguous_hard,stay,7,10,846,Kygo - Stay,0.7444,19.44,1.0,0.1429,1.0,1.0,1.0,1.0,0.4286,1.0,1.0,1.0,1.0,0.7143,1.0,1.0,1.0,0.7,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q26,ambiguous_hard,perfect,3,10,1370,One Direction - Perfect,0.742,8.61,1.0,0.3333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,1.0,0.3,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q27,ambiguous_hard,hello,2,10,387,Adele - Hello,0.7385,6.84,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q28,ambiguous_hard,memories,2,10,123,Maroon 5 - Memories,0.7447,8.46,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+hybrid_no_fuzzy,hybrid,False,Q29,ambiguous_hard,fever dream quiet night,1,10,1604,Alex Warren - FEVER DREAM,0.2297,58.89,0.0,0.0,0.0,0.0,0.0,0.3333,1.0,0.5,0.6309,1.0,0.2,1.0,0.5,0.6309,1.0,0.1,1.0,0.5,0.6309,1.0
+hybrid_no_fuzzy,hybrid,False,Q30,ambiguous_hard,losing sleep dreaming things,1,10,22,OneRepublic - Counting Stars,0.2128,81.83,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q01,exact_phrase,blinded by the lights,2,10,0,The Weeknd - Blinding Lights,0.6568,32.12,1.0,0.5,1.0,1.0,1.0,0.3333,0.5,1.0,0.6131,1.0,0.2,0.5,1.0,0.6131,1.0,0.2,1.0,1.0,0.8316,1.0
+hybrid,hybrid,True,Q02,exact_phrase,the club isnt the best place to find a lover,1,10,1,Ed Sheeran - Shape of You,0.1381,94.72,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q03,exact_phrase,weight of the world on your shoulders,1,10,21,Jung Kook - Seven,0.1771,36.98,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q04,exact_phrase,take me back to the night we met,1,10,29,Lord Huron - The Night We Met,0.3258,133.64,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q05,exact_phrase,belum ada satu bulan ku yakin,1,10,1931,Bernadya - Satu Bulan,0.263,8.29,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q06,exact_phrase,perjalanan melintasi kota ini,1,10,1431,Nadhif Basalamah - kota ini tak sama tanpamu,0.3258,7.41,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q07,partial_proximity,vacuum cleaner cortina coffee,1,10,13,Arctic Monkeys - I Wanna Be Yours,0.1298,9.35,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q08,partial_proximity,dentists dark conversations green,1,10,20,Vance Joy - Riptide,0.1298,27.11,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q09,partial_proximity,achilles hercules spiderman batman,1,10,28,The Chainsmokers - Something Just Like This,0.1024,7.58,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q10,partial_proximity,strawberries summer berries wonderful,1,10,27,Harry Styles - Watermelon Sugar,0.1298,23.95,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q11,partial_proximity,daffodils string cold care,1,10,17,Tom Odell - Another Love,0.1201,33.55,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q12,partial_proximity,mentari terbenam lesung pipi rindu,1,8,1989,Raim Laode - Lesung Pipi,0.1993,6.77,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q13,typo_fuzzy,blynded lghts,1,10,0,The Weeknd - Blinding Lights,0.5588,46.37,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q14,typo_fuzzy,sweter weathr californa,1,10,3,The Neighbourhood - Sweater Weather,0.3113,24.98,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q15,typo_fuzzy,beleiver fird tirred,1,10,2201,PARTYNEXTDOOR - BELIEVE IT,0.0928,30.89,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,1.0,0.1111,0.301,1.0
+hybrid,hybrid,True,Q16,typo_fuzzy,espreso slep swet,1,10,18,Sabrina Carpenter - Espresso,0.1615,91.21,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q17,typo_fuzzy,countng stras losng slep,1,10,22,OneRepublic - Counting Stars,0.1437,149.26,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q18,typo_fuzzy,bergma smpai selmanya,1,10,1991,Nadhif Basalamah - bergema sampai selamanya,0.5985,23.43,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q19,title_artist,as it was,1,1,2,Harry Styles - As It Was,0.5319,4.72,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q20,title_artist,all of me,2,2,4203,21 Savage - all of me,0.5319,4.91,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q21,title_artist,birds of a feather,1,10,6,Billie Eilish - BIRDS OF A FEATHER,0.7447,10.63,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q22,title_artist,die with a smile,1,10,7,Lady Gaga - Die With A Smile,0.7419,33.34,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q23,title_artist,coldplay yellow,1,10,15,Coldplay - Yellow,0.3801,9.51,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q24,title_artist,fourtwnty mangu,1,1,1312,Fourtwnty - Mangu,0.3801,6.55,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q25,ambiguous_hard,stay,7,10,846,Kygo - Stay,0.7444,19.95,1.0,0.1429,1.0,1.0,1.0,1.0,0.4286,1.0,1.0,1.0,1.0,0.7143,1.0,1.0,1.0,0.7,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q26,ambiguous_hard,perfect,3,10,1370,One Direction - Perfect,0.742,8.31,1.0,0.3333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,1.0,0.3,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q27,ambiguous_hard,hello,2,10,387,Adele - Hello,0.7385,6.76,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q28,ambiguous_hard,memories,2,10,123,Maroon 5 - Memories,0.7447,7.64,1.0,0.5,1.0,1.0,1.0,0.6667,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0
+hybrid,hybrid,True,Q29,ambiguous_hard,fever dream quiet night,1,10,1604,Alex Warren - FEVER DREAM,0.2297,59.02,0.0,0.0,0.0,0.0,0.0,0.3333,1.0,0.5,0.6309,1.0,0.2,1.0,0.5,0.6309,1.0,0.1,1.0,0.5,0.6309,1.0
+hybrid,hybrid,True,Q30,ambiguous_hard,losing sleep dreaming things,1,10,22,OneRepublic - Counting Stars,0.2128,83.95,1.0,1.0,1.0,1.0,1.0,0.3333,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,1.0,0.1,1.0,1.0,1.0,1.0

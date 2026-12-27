@@ -8,16 +8,21 @@ const dom = {
   heroCopy: document.getElementById("hero-copy"),
   suggestions: document.getElementById("prompt-chips"),
   form: document.getElementById("search-form"),
+  searchBar: document.getElementById("search-bar"),
   input: document.getElementById("query-input"),
+  validationMsg: document.getElementById("search-validation-msg"),
   clearBtn: document.getElementById("clear-btn"),
   kbdHint: document.getElementById("kbd-hint"),
   brandLink: document.getElementById("brand-link"),
   randomSongBtn: document.getElementById("random-song-btn"),
   corpusStat: document.getElementById("corpus-stat"),
+  modelStat: document.getElementById("model-stat"),
   resultsArea: document.getElementById("results-area"),
   resultsMeta: document.getElementById("results-meta"),
   resultsList: document.getElementById("results-list"),
   filterTabs: Array.from(document.querySelectorAll(".filter-tab")),
+  modeSelect: document.getElementById("mode-select"),
+  topkSelect: document.getElementById("topk-select"),
   detailArea: document.getElementById("detail-area"),
   detailCard: document.getElementById("detail-card"),
   backBtn: document.getElementById("back-btn"),
@@ -26,11 +31,26 @@ const dom = {
 
 const VALID_SCOPES = new Set(["all", "lyrics", "title", "artist"]);
 const VALID_MODES = new Set(["hybrid", "phrase", "proximity", "bm25", "fuzzy"]);
+const VALID_TOPK = new Set([5, 10, 20]);
 const SCOPE_LABELS = {
   all: "Semua",
   lyrics: "Lirik",
   title: "Judul",
   artist: "Artis",
+};
+const MODE_LABELS = {
+  hybrid: "Hybrid",
+  bm25: "BM25",
+  phrase: "Phrase",
+  proximity: "Proximity",
+  fuzzy: "Fuzzy",
+};
+const MODE_DESCRIPTIONS = {
+  hybrid: "Hybrid (BM25 + Phrase + Proximity + Fuzzy)",
+  bm25: "Okapi BM25",
+  phrase: "Exact & Partial Phrase",
+  proximity: "Term Proximity",
+  fuzzy: "Trigram + Levenshtein Fuzzy",
 };
 
 const state = {
@@ -43,7 +63,7 @@ const state = {
 };
 
 /* ==========================================================================
-   Utilities
+   Utilities & Accessible Form Validation
    ========================================================================== */
 
 function formatNumber(num) {
@@ -64,6 +84,45 @@ function formatCompactStreams(num) {
     return `${(val / 1_000).toLocaleString("id-ID", { maximumFractionDigits: 0 })} Rb streams`;
   }
   return `${val.toLocaleString("id-ID")} streams`;
+}
+
+function formatScore(score, mode) {
+  const num = Number(score || 0);
+  if (mode === "bm25") {
+    return `BM25 ${num.toFixed(2)}`;
+  }
+  return `Skor ${num.toFixed(3)}`;
+}
+
+function linkValidationError(shown) {
+  const errorId = dom.input.dataset.error;
+  if (!errorId) return;
+  const ids = (dom.input.getAttribute("aria-describedby") || "")
+    .split(/\s+/)
+    .filter((id) => id && id !== errorId);
+  if (shown) ids.push(errorId);
+  if (ids.length) {
+    dom.input.setAttribute("aria-describedby", ids.join(" "));
+  } else {
+    dom.input.removeAttribute("aria-describedby");
+  }
+}
+
+function setSearchValidationError(message) {
+  if (!dom.validationMsg) return;
+  if (message) {
+    dom.validationMsg.textContent = message;
+    dom.validationMsg.hidden = false;
+    dom.searchBar.classList.add("is-invalid");
+    dom.input.setAttribute("aria-invalid", "true");
+    linkValidationError(true);
+  } else {
+    dom.validationMsg.textContent = "";
+    dom.validationMsg.hidden = true;
+    dom.searchBar.classList.remove("is-invalid");
+    dom.input.setAttribute("aria-invalid", "false");
+    linkValidationError(false);
+  }
 }
 
 function buildHighlightedParagraph(text, query, className, extraTerms = []) {
@@ -109,7 +168,7 @@ function buildHighlightedParagraph(text, query, className, extraTerms = []) {
 }
 
 /* ==========================================================================
-   View Management & SearchInput Helpers
+   View Management & Control Synchronization
    ========================================================================== */
 
 function setViewMode(view) {
@@ -128,6 +187,9 @@ function updateInputAffordances() {
   const hasText = dom.input.value.length > 0;
   dom.clearBtn.hidden = !hasText;
   dom.kbdHint.hidden = hasText;
+  if (dom.input.value.trim().length > 0) {
+    setSearchValidationError("");
+  }
 }
 
 function syncFilterTabs() {
@@ -135,6 +197,25 @@ function syncFilterTabs() {
     const active = tab.dataset.scope === state.scope;
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
+  }
+}
+
+function syncSearchControls() {
+  if (dom.modeSelect && dom.modeSelect.value !== state.mode) {
+    dom.modeSelect.value = state.mode;
+  }
+  if (dom.topkSelect) {
+    const topKStr = String(state.topK);
+    if (!Array.from(dom.topkSelect.options).some((opt) => opt.value === topKStr)) {
+      const opt = document.createElement("option");
+      opt.value = topKStr;
+      opt.textContent = topKStr;
+      dom.topkSelect.appendChild(opt);
+    }
+    dom.topkSelect.value = topKStr;
+  }
+  if (dom.modelStat) {
+    dom.modelStat.textContent = `Model: ${MODE_DESCRIPTIONS[state.mode] || state.mode}`;
   }
 }
 
@@ -199,7 +280,7 @@ function createDetailSkeleton() {
   return wrap;
 }
 
-function createEmptyState(query, activeScope) {
+function createEmptyState(query, activeScope, activeMode) {
   const card = document.createElement("div");
   card.className = "state-card";
 
@@ -209,28 +290,46 @@ function createEmptyState(query, activeScope) {
 
   const desc = document.createElement("p");
   desc.className = "state-desc";
-  desc.textContent =
-    activeScope !== "all"
-      ? `Tidak ada kecocokan di filter ${SCOPE_LABELS[activeScope]}. Coba cari di semua kategori atau periksa kembali kata kuncinya.`
-      : "Coba gunakan potongan lirik lain atau periksa kembali kata kuncinya.";
+  if (activeScope !== "all") {
+    desc.textContent = `Tidak ada kecocokan di filter ${SCOPE_LABELS[activeScope]} (model ${MODE_LABELS[activeMode] || activeMode}). Coba cari di semua kategori atau ganti model ke Hybrid.`;
+  } else if (activeMode !== "hybrid") {
+    desc.textContent = `Tidak ada hasil menggunakan model ${MODE_LABELS[activeMode] || activeMode}. Coba gunakan model Hybrid agar pencarian lebih toleran terhadap urutan kata dan typo.`;
+  } else {
+    desc.textContent = "Coba gunakan potongan lirik lain atau periksa kembali kata kuncinya.";
+  }
 
   card.append(title, desc);
 
-  if (activeScope !== "all") {
+  if (activeScope !== "all" || activeMode !== "hybrid") {
     const actions = document.createElement("div");
     actions.className = "state-actions";
 
-    const resetBtn = document.createElement("button");
-    resetBtn.type = "button";
-    resetBtn.className = "secondary-btn";
-    resetBtn.textContent = "Cari di Semua";
-    resetBtn.addEventListener("click", () => {
-      state.scope = "all";
-      syncFilterTabs();
-      runSearch(query, true);
-    });
+    if (activeScope !== "all") {
+      const resetScopeBtn = document.createElement("button");
+      resetScopeBtn.type = "button";
+      resetScopeBtn.className = "secondary-btn";
+      resetScopeBtn.textContent = "Cari di Semua";
+      resetScopeBtn.addEventListener("click", () => {
+        state.scope = "all";
+        syncFilterTabs();
+        runSearch(query, true);
+      });
+      actions.appendChild(resetScopeBtn);
+    }
 
-    actions.appendChild(resetBtn);
+    if (activeMode !== "hybrid") {
+      const resetModeBtn = document.createElement("button");
+      resetModeBtn.type = "button";
+      resetModeBtn.className = "secondary-btn";
+      resetModeBtn.textContent = "Gunakan Model Hybrid";
+      resetModeBtn.addEventListener("click", () => {
+        state.mode = "hybrid";
+        syncSearchControls();
+        runSearch(query, true);
+      });
+      actions.appendChild(resetModeBtn);
+    }
+
     card.appendChild(actions);
   }
 
@@ -357,6 +456,13 @@ function createResultItem(item, data, index) {
   const top = document.createElement("div");
   top.className = "result-top";
 
+  const titleGroup = document.createElement("div");
+  titleGroup.className = "result-title-group";
+
+  const rankBadge = document.createElement("span");
+  rankBadge.className = "result-rank";
+  rankBadge.textContent = `#${index + 1}`;
+
   const titleEl = document.createElement("h2");
   titleEl.className = "result-title";
 
@@ -368,6 +474,7 @@ function createResultItem(item, data, index) {
     detailUrl.searchParams.set("q", data.query);
     if (data.scope && data.scope !== "all") detailUrl.searchParams.set("scope", data.scope);
     if (data.mode && data.mode !== "hybrid") detailUrl.searchParams.set("mode", data.mode);
+    if (data.top_k && data.top_k !== 10) detailUrl.searchParams.set("top_k", String(data.top_k));
   }
   link.href = detailUrl.pathname + detailUrl.search;
   link.textContent = item.song_name || "Judul tidak diketahui";
@@ -377,7 +484,13 @@ function createResultItem(item, data, index) {
   });
 
   titleEl.appendChild(link);
-  top.appendChild(titleEl);
+  titleGroup.append(rankBadge, titleEl);
+
+  const scoreBadge = document.createElement("span");
+  scoreBadge.className = "result-score-pill";
+  scoreBadge.textContent = formatScore(item.score, data.mode || state.mode);
+
+  top.append(titleGroup, scoreBadge);
 
   const byline = document.createElement("div");
   byline.className = "result-byline";
@@ -418,15 +531,21 @@ function renderResults(data) {
   state.lastSearch = data;
   setViewMode("results");
   syncFilterTabs();
+  syncSearchControls();
   dom.resultsList.innerHTML = "";
 
+  const modeLabel = MODE_LABELS[data.mode || state.mode] || data.mode || state.mode;
+  const topKVal = data.top_k || state.topK;
+
   if (!data.results || data.results.length === 0) {
-    dom.resultsMeta.textContent = `0 hasil · ${data.elapsed_ms} ms`;
-    dom.resultsList.appendChild(createEmptyState(data.query, data.scope || state.scope));
+    dom.resultsMeta.textContent = `0 hasil · ${data.elapsed_ms} ms · Model ${modeLabel} (Top-${topKVal})`;
+    dom.resultsList.appendChild(
+      createEmptyState(data.query, data.scope || state.scope, data.mode || state.mode)
+    );
     return;
   }
 
-  dom.resultsMeta.textContent = `${data.total} hasil · ${data.elapsed_ms} ms`;
+  dom.resultsMeta.textContent = `${data.total} hasil · ${data.elapsed_ms} ms · Model ${modeLabel} (Top-${topKVal})`;
 
   data.results.forEach((item, index) => {
     dom.resultsList.appendChild(createResultItem(item, data, index));
@@ -553,10 +672,10 @@ function renderSongDetail(song, query) {
 }
 
 /* ==========================================================================
-   Data Fetching (Search, Detail, Corpus Count, Random Song)
+   Data Fetching (Search, Detail, Corpus Info, Random Song)
    ========================================================================== */
 
-async function loadCorpusCount() {
+async function loadCorpusInfo() {
   try {
     const resp = await fetch("/api/health");
     if (!resp.ok) {
@@ -564,9 +683,17 @@ async function loadCorpusCount() {
       return;
     }
     const data = await resp.json();
-    if (typeof data.num_docs === "number") {
-      dom.corpusStat.textContent = `${formatNumber(data.num_docs)} lagu terindeks`;
+    const parts = [];
+    if (data.dataset_label) {
+      parts.push(data.dataset_label);
     }
+    if (typeof data.num_docs === "number") {
+      parts.push(`${formatNumber(data.num_docs)} lagu`);
+    }
+    if (typeof data.vocab_size === "number" && data.vocab_size > 0) {
+      parts.push(`${formatNumber(data.vocab_size)} term`);
+    }
+    dom.corpusStat.textContent = parts.join(" · ") || "Katalog siap";
   } catch {
     dom.corpusStat.textContent = "Katalog tidak terjangkau";
   }
@@ -575,9 +702,12 @@ async function loadCorpusCount() {
 async function runSearch(query, syncHistory = true) {
   const trimmed = query.trim();
   if (!trimmed) {
-    resetToHome(syncHistory);
+    setSearchValidationError("Masukkan potongan lirik, judul lagu, atau nama artis terlebih dahulu.");
+    dom.input.focus();
     return;
   }
+
+  setSearchValidationError("");
 
   if (state.controller) {
     state.controller.abort();
@@ -590,11 +720,17 @@ async function runSearch(query, syncHistory = true) {
     url.searchParams.set("q", trimmed);
     if (state.scope !== "all") url.searchParams.set("scope", state.scope);
     if (state.mode !== "hybrid") url.searchParams.set("mode", state.mode);
-    window.history.pushState({ q: trimmed, scope: state.scope, mode: state.mode }, "", url);
+    if (state.topK !== 10) url.searchParams.set("top_k", String(state.topK));
+    window.history.pushState(
+      { q: trimmed, scope: state.scope, mode: state.mode, topK: state.topK },
+      "",
+      url
+    );
   }
 
   setViewMode("results");
   syncFilterTabs();
+  syncSearchControls();
   dom.resultsMeta.textContent = "Mencari...";
   dom.resultsList.innerHTML = "";
   dom.resultsList.appendChild(createSearchSkeleton(4, trimmed));
@@ -639,6 +775,7 @@ async function runSearch(query, syncHistory = true) {
 }
 
 async function openSongDetail(docId, query, syncHistory = true) {
+  setSearchValidationError("");
   if (state.controller) {
     state.controller.abort();
   }
@@ -650,9 +787,13 @@ async function openSongDetail(docId, query, syncHistory = true) {
     if (query) {
       url.searchParams.set("q", query);
       if (state.scope !== "all") url.searchParams.set("scope", state.scope);
+      if (state.mode !== "hybrid") url.searchParams.set("mode", state.mode);
+      if (state.topK !== 10) url.searchParams.set("top_k", String(state.topK));
     } else {
       url.searchParams.delete("q");
       url.searchParams.delete("scope");
+      url.searchParams.delete("mode");
+      url.searchParams.delete("top_k");
     }
     window.history.pushState({ song: docId, q: query || "" }, "", url);
   }
@@ -695,9 +836,12 @@ function resetToHome(syncHistory = true) {
   state.lastSearch = null;
   state.scope = "all";
   state.mode = "hybrid";
+  state.topK = 10;
   dom.input.value = "";
+  setSearchValidationError("");
   updateInputAffordances();
   syncFilterTabs();
+  syncSearchControls();
   setViewMode("home");
   dom.resultsMeta.textContent = "";
   dom.resultsList.innerHTML = "";
@@ -724,6 +868,7 @@ dom.input.addEventListener("input", updateInputAffordances);
 
 dom.clearBtn.addEventListener("click", () => {
   dom.input.value = "";
+  setSearchValidationError("");
   updateInputAffordances();
   dom.input.focus();
 });
@@ -759,7 +904,9 @@ for (const chip of document.querySelectorAll(".suggestion-chip")) {
     dom.input.value = q;
     state.scope = "all";
     state.mode = "hybrid";
+    setSearchValidationError("");
     updateInputAffordances();
+    syncSearchControls();
     runSearch(q, true);
   });
 }
@@ -777,6 +924,32 @@ for (const tab of dom.filterTabs) {
   });
 }
 
+if (dom.modeSelect) {
+  dom.modeSelect.addEventListener("change", () => {
+    const nextMode = (dom.modeSelect.value || "hybrid").toLowerCase();
+    if (!VALID_MODES.has(nextMode) || nextMode === state.mode) return;
+    state.mode = nextMode;
+    syncSearchControls();
+    const q = dom.input.value.trim() || (state.lastSearch && state.lastSearch.query) || "";
+    if (q) {
+      runSearch(q, true);
+    }
+  });
+}
+
+if (dom.topkSelect) {
+  dom.topkSelect.addEventListener("change", () => {
+    const parsed = parseInt(dom.topkSelect.value, 10);
+    if (Number.isNaN(parsed) || parsed < 1 || parsed > 50 || parsed === state.topK) return;
+    state.topK = parsed;
+    syncSearchControls();
+    const q = dom.input.value.trim() || (state.lastSearch && state.lastSearch.query) || "";
+    if (q) {
+      runSearch(q, true);
+    }
+  });
+}
+
 dom.backBtn.addEventListener("click", () => {
   const params = new URLSearchParams(window.location.search);
   const q = params.get("q") || dom.input.value.trim();
@@ -786,18 +959,31 @@ dom.backBtn.addEventListener("click", () => {
   }
 
   const scope = params.get("scope") || state.scope || "all";
+  const mode = params.get("mode") || state.mode || "hybrid";
+  const topKParam = parseInt(params.get("top_k") || String(state.topK), 10);
+
   state.scope = VALID_SCOPES.has(scope) ? scope : "all";
+  state.mode = VALID_MODES.has(mode) ? mode : "hybrid";
+  state.topK = !Number.isNaN(topKParam) && topKParam >= 1 && topKParam <= 50 ? topKParam : 10;
 
   const url = new URL(window.location.href);
   url.search = "";
   url.searchParams.set("q", q);
   if (state.scope !== "all") url.searchParams.set("scope", state.scope);
-  window.history.pushState({ q, scope: state.scope }, "", url);
+  if (state.mode !== "hybrid") url.searchParams.set("mode", state.mode);
+  if (state.topK !== 10) url.searchParams.set("top_k", String(state.topK));
+  window.history.pushState(
+    { q, scope: state.scope, mode: state.mode, topK: state.topK },
+    "",
+    url
+  );
 
   if (
     state.lastSearch &&
     state.lastSearch.query === q &&
-    (state.lastSearch.scope || "all") === state.scope
+    (state.lastSearch.scope || "all") === state.scope &&
+    (state.lastSearch.mode || "hybrid") === state.mode &&
+    (state.lastSearch.top_k || 10) === state.topK
   ) {
     renderResults(state.lastSearch);
   } else {
@@ -830,12 +1016,15 @@ function syncFromUrl() {
   const songId = params.get("song");
   const scopeParam = (params.get("scope") || "all").toLowerCase();
   const modeParam = (params.get("mode") || "hybrid").toLowerCase();
+  const topKParam = parseInt(params.get("top_k") || "10", 10);
 
   state.scope = VALID_SCOPES.has(scopeParam) ? scopeParam : "all";
   state.mode = VALID_MODES.has(modeParam) ? modeParam : "hybrid";
+  state.topK = !Number.isNaN(topKParam) && topKParam >= 1 && topKParam <= 50 ? topKParam : 10;
   dom.input.value = q;
   updateInputAffordances();
   syncFilterTabs();
+  syncSearchControls();
 
   if (songId !== null && songId !== "") {
     openSongDetail(songId, q, false);
@@ -843,7 +1032,9 @@ function syncFromUrl() {
     if (
       state.lastSearch &&
       state.lastSearch.query === q &&
-      (state.lastSearch.scope || "all") === state.scope
+      (state.lastSearch.scope || "all") === state.scope &&
+      (state.lastSearch.mode || "hybrid") === state.mode &&
+      (state.lastSearch.top_k || 10) === state.topK
     ) {
       renderResults(state.lastSearch);
     } else {
@@ -855,5 +1046,5 @@ function syncFromUrl() {
 }
 
 window.addEventListener("popstate", syncFromUrl);
-loadCorpusCount();
+loadCorpusInfo();
 syncFromUrl();

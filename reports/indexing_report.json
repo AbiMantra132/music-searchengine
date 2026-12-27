@@ -1,0 +1,130 @@
+{
+  "timestamp_utc": "2026-12-27T15:58:43.311731+00:00",
+  "git_commit": "b16f4ba",
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "ingestion": {
+    "source_path": "C:\\Users\\Adit\\Desktop\\UAS IR\\data/raw/data.csv",
+    "encoding": "utf-8",
+    "columns": [
+      "artist and title",
+      "wks",
+      "t10",
+      "pk",
+      "x?",
+      "PkStreams",
+      "total",
+      "artist name",
+      "song name",
+      "lyrics"
+    ],
+    "required_text_columns": [
+      "artist name",
+      "song name",
+      "lyrics"
+    ],
+    "deduplicate_on": [
+      "artist name",
+      "song name"
+    ],
+    "raw_rows": 8058,
+    "after_dropna": 8042,
+    "missing_or_empty_removed": 16,
+    "exact_duplicates_removed": 0,
+    "song_duplicates_removed": 240,
+    "total_duplicates_removed": 240,
+    "final_docs": 7802
+  },
+  "index_statistics": {
+    "num_docs": 7802,
+    "vocab_size": 52029,
+    "trigram_size": 8905,
+    "avgdl": 240.94
+  },
+  "timings_seconds": {
+    "ingestion": 4.545,
+    "positional_index": 184.569,
+    "trigram_index": 2.173,
+    "doc_stats": 1.427,
+    "total_indexing": 192.714,
+    "reload_from_disk_ms": 1099.39
+  },
+  "memory_mb": {
+    "current": 169.9,
+    "peak": 189.4
+  },
+  "disk_sizes": {
+    "raw_dataset": {
+      "bytes": 17324368,
+      "mb": 16.522
+    },
+    "documents_json": {
+      "bytes": 35513763,
+      "mb": 33.869
+    },
+    "positional_index_json": {
+      "bytes": 40228706,
+      "mb": 38.365
+    },
+    "trigram_index_json": {
+      "bytes": 5399451,
+      "mb": 5.149
+    },
+    "doc_stats_json": {
+      "bytes": 99694,
+      "mb": 0.095
+    },
+    "total_processed_index": {
+      "bytes": 81241614,
+      "mb": 77.478
+    }
+  },
+  "traceability_sample": {
+    "doc_id": 0,
+    "artist_name": "The Weeknd",
+    "song_name": "Blinding Lights",
+    "chart_info": {
+      "peak_position": 1,
+      "peak_note": "(x13)",
+      "weeks_on_chart": 347,
+      "top_10_weeks": 64,
+      "peak_streams": 52375259,
+      "total_streams": 5441240333
+    },
+    "sample_tokens_first_12": [
+      "weeknd",
+      "blind",
+      "light",
+      "yeah",
+      "tryna",
+      "call",
+      "long",
+      "enough",
+      "mayb",
+      "show",
+      "love",
+      "mayb"
+    ],
+    "traced_term": "weeknd",
+    "traced_term_positions_in_doc": [
+      0
+    ],
+    "traced_term_trigrams": [
+      "$we",
+      "wee",
+      "eek",
+      "ekn",
+      "knd",
+      "nd$"
+    ],
+    "verification_query": "Blinding Lights",
+    "top1_match": {
+      "doc_id": 0,
+      "song_name": "Blinding Lights",
+      "artist_name": "The Weeknd",
+      "score": 0.7365
+    }
+  }
+}

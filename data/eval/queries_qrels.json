@@ -1,0 +1,309 @@
+{
+  "version": "1.0",
+  "dataset": "Spotify Top Songs & Lyrics (deduplicated: 7802 docs)",
+  "description": "Dataset query uji dan qrels (ground truth relevansi) terverifikasi terhadap data/processed/documents.json untuk evaluasi kualitas retrieval proyek Stanza.",
+  "categories": {
+    "exact_phrase": "Potongan lirik persis (Inggris dan Indonesia)",
+    "partial_proximity": "Potongan kata kunci lirik tidak berurutan / berjauhan",
+    "typo_fuzzy": "Query dengan salah ketik (typo) untuk menguji Trigram + Levenshtein",
+    "title_artist": "Pencarian judul lagu, artis, serta judul khusus berbasis stopwords",
+    "ambiguous_hard": "Query singkat/ambigu dengan banyak kandidat relevan atau kata umum"
+  },
+  "queries": [
+    {
+      "query_id": "Q01",
+      "query": "blinded by the lights",
+      "category": "exact_phrase",
+      "scope": "all",
+      "description": "Potongan lirik persis yang muncul di Blinding Lights & From Now On",
+      "relevant_doc_ids": [0, 4340],
+      "expected_songs": ["The Weeknd - Blinding Lights", "Hugh Jackman - From Now On"]
+    },
+    {
+      "query_id": "Q02",
+      "query": "the club isnt the best place to find a lover",
+      "category": "exact_phrase",
+      "scope": "all",
+      "description": "Lirik pembuka persis Ed Sheeran - Shape of You",
+      "relevant_doc_ids": [1],
+      "expected_songs": ["Ed Sheeran - Shape of You"]
+    },
+    {
+      "query_id": "Q03",
+      "query": "weight of the world on your shoulders",
+      "category": "exact_phrase",
+      "scope": "all",
+      "description": "Potongan lirik persis Jung Kook - Seven",
+      "relevant_doc_ids": [21],
+      "expected_songs": ["Jung Kook - Seven"]
+    },
+    {
+      "query_id": "Q04",
+      "query": "take me back to the night we met",
+      "category": "exact_phrase",
+      "scope": "all",
+      "description": "Potongan lirik persis Lord Huron - The Night We Met",
+      "relevant_doc_ids": [29],
+      "expected_songs": ["Lord Huron - The Night We Met"]
+    },
+    {
+      "query_id": "Q05",
+      "query": "belum ada satu bulan ku yakin",
+      "category": "exact_phrase",
+      "scope": "all",
+      "description": "Potongan lirik bahasa Indonesia persis Bernadya - Satu Bulan",
+      "relevant_doc_ids": [1931],
+      "expected_songs": ["Bernadya - Satu Bulan"]
+    },
+    {
+      "query_id": "Q06",
+      "query": "perjalanan melintasi kota ini",
+      "category": "exact_phrase",
+      "scope": "all",
+      "description": "Potongan lirik bahasa Indonesia persis Nadhif Basalamah - kota ini tak sama tanpamu",
+      "relevant_doc_ids": [1431],
+      "expected_songs": ["Nadhif Basalamah - kota ini tak sama tanpamu"]
+    },
+    {
+      "query_id": "Q07",
+      "query": "vacuum cleaner cortina coffee",
+      "category": "partial_proximity",
+      "scope": "all",
+      "description": "Kata kunci tersebar dari Arctic Monkeys - I Wanna Be Yours",
+      "relevant_doc_ids": [13],
+      "expected_songs": ["Arctic Monkeys - I Wanna Be Yours"]
+    },
+    {
+      "query_id": "Q08",
+      "query": "dentists dark conversations green",
+      "category": "partial_proximity",
+      "scope": "all",
+      "description": "Kata kunci tersebar dari Vance Joy - Riptide",
+      "relevant_doc_ids": [20],
+      "expected_songs": ["Vance Joy - Riptide"]
+    },
+    {
+      "query_id": "Q09",
+      "query": "achilles hercules spiderman batman",
+      "category": "partial_proximity",
+      "scope": "all",
+      "description": "Kata kunci berdekatan dari The Chainsmokers - Something Just Like This",
+      "relevant_doc_ids": [28],
+      "expected_songs": ["The Chainsmokers - Something Just Like This"]
+    },
+    {
+      "query_id": "Q10",
+      "query": "strawberries summer berries wonderful",
+      "category": "partial_proximity",
+      "scope": "all",
+      "description": "Kata kunci non-sekuensial dari Harry Styles - Watermelon Sugar",
+      "relevant_doc_ids": [27],
+      "expected_songs": ["Harry Styles - Watermelon Sugar"]
+    },
+    {
+      "query_id": "Q11",
+      "query": "daffodils string cold care",
+      "category": "partial_proximity",
+      "scope": "all",
+      "description": "Kata kunci tersebar dari Tom Odell - Another Love",
+      "relevant_doc_ids": [17],
+      "expected_songs": ["Tom Odell - Another Love"]
+    },
+    {
+      "query_id": "Q12",
+      "query": "mentari terbenam lesung pipi rindu",
+      "category": "partial_proximity",
+      "scope": "all",
+      "description": "Kata kunci bahasa Indonesia tersebar dari Raim Laode - Lesung Pipi",
+      "relevant_doc_ids": [1989],
+      "expected_songs": ["Raim Laode - Lesung Pipi"]
+    },
+    {
+      "query_id": "Q13",
+      "query": "blynded lghts",
+      "category": "typo_fuzzy",
+      "scope": "all",
+      "description": "Typo substitusi & delesi untuk Blinding Lights",
+      "relevant_doc_ids": [0],
+      "expected_songs": ["The Weeknd - Blinding Lights"]
+    },
+    {
+      "query_id": "Q14",
+      "query": "sweter weathr californa",
+      "category": "typo_fuzzy",
+      "scope": "all",
+      "description": "Typo tiga kata untuk The Neighbourhood - Sweater Weather",
+      "relevant_doc_ids": [3],
+      "expected_songs": ["The Neighbourhood - Sweater Weather"]
+    },
+    {
+      "query_id": "Q15",
+      "query": "beleiver fird tirred",
+      "category": "typo_fuzzy",
+      "scope": "all",
+      "description": "Typo judul & lirik untuk Imagine Dragons - Believer",
+      "relevant_doc_ids": [14],
+      "expected_songs": ["Imagine Dragons - Believer"]
+    },
+    {
+      "query_id": "Q16",
+      "query": "espreso slep swet",
+      "category": "typo_fuzzy",
+      "scope": "all",
+      "description": "Typo judul & lirik untuk Sabrina Carpenter - Espresso",
+      "relevant_doc_ids": [18],
+      "expected_songs": ["Sabrina Carpenter - Espresso"]
+    },
+    {
+      "query_id": "Q17",
+      "query": "countng stras losng slep",
+      "category": "typo_fuzzy",
+      "scope": "all",
+      "description": "Typo untuk OneRepublic - Counting Stars",
+      "relevant_doc_ids": [22],
+      "expected_songs": ["OneRepublic - Counting Stars"]
+    },
+    {
+      "query_id": "Q18",
+      "query": "bergma smpai selmanya",
+      "category": "typo_fuzzy",
+      "scope": "all",
+      "description": "Typo bahasa Indonesia untuk Nadhif Basalamah - bergema sampai selamanya",
+      "relevant_doc_ids": [1991],
+      "expected_songs": ["Nadhif Basalamah - bergema sampai selamanya"]
+    },
+    {
+      "query_id": "Q19",
+      "query": "as it was",
+      "category": "title_artist",
+      "scope": "all",
+      "description": "Judul lagu yang seluruh katanya merupakan English stopwords",
+      "relevant_doc_ids": [2],
+      "expected_songs": ["Harry Styles - As It Was"]
+    },
+    {
+      "query_id": "Q20",
+      "query": "all of me",
+      "category": "title_artist",
+      "scope": "all",
+      "description": "Judul berbasis stopwords yang dimiliki dua artis berbeda",
+      "relevant_doc_ids": [137, 4203],
+      "expected_songs": ["John Legend - All of Me", "21 Savage - all of me"]
+    },
+    {
+      "query_id": "Q21",
+      "query": "birds of a feather",
+      "category": "title_artist",
+      "scope": "all",
+      "description": "Pencarian judul persis Billie Eilish - BIRDS OF A FEATHER",
+      "relevant_doc_ids": [6],
+      "expected_songs": ["Billie Eilish - BIRDS OF A FEATHER"]
+    },
+    {
+      "query_id": "Q22",
+      "query": "die with a smile",
+      "category": "title_artist",
+      "scope": "all",
+      "description": "Pencarian judul persis Lady Gaga - Die With A Smile",
+      "relevant_doc_ids": [7],
+      "expected_songs": ["Lady Gaga - Die With A Smile"]
+    },
+    {
+      "query_id": "Q23",
+      "query": "coldplay yellow",
+      "category": "title_artist",
+      "scope": "all",
+      "description": "Kombinasi nama artis + judul lagu",
+      "relevant_doc_ids": [15],
+      "expected_songs": ["Coldplay - Yellow"]
+    },
+    {
+      "query_id": "Q24",
+      "query": "fourtwnty mangu",
+      "category": "title_artist",
+      "scope": "all",
+      "description": "Kombinasi nama artis + judul lagu Indonesia",
+      "relevant_doc_ids": [1312],
+      "expected_songs": ["Fourtwnty - Mangu"]
+    },
+    {
+      "query_id": "Q25",
+      "query": "stay",
+      "category": "ambiguous_hard",
+      "scope": "all",
+      "description": "Query 1 kata sangat ambigu dengan 7 lagu berjudul persis 'Stay'",
+      "relevant_doc_ids": [12, 449, 846, 2184, 4331, 4678, 6651],
+      "expected_songs": [
+        "The Kid LAROI - Stay",
+        "Zedd - Stay",
+        "Kygo - Stay",
+        "Post Malone - Stay",
+        "BTS - Stay",
+        "Rihanna - Stay",
+        "David Guetta - Stay"
+      ]
+    },
+    {
+      "query_id": "Q26",
+      "query": "perfect",
+      "category": "ambiguous_hard",
+      "scope": "all",
+      "description": "Query 1 kata ambigu dengan 3 lagu berjudul persis 'Perfect'",
+      "relevant_doc_ids": [9, 1370, 6170],
+      "expected_songs": ["Ed Sheeran - Perfect", "One Direction - Perfect", "Logic - Perfect"]
+    },
+    {
+      "query_id": "Q27",
+      "query": "hello",
+      "category": "ambiguous_hard",
+      "scope": "all",
+      "description": "Query 1 kata ambigu yang sangat umum di lirik",
+      "relevant_doc_ids": [387, 1462],
+      "expected_songs": ["Adele - Hello", "Pop Smoke - Hello"]
+    },
+    {
+      "query_id": "Q28",
+      "query": "memories",
+      "category": "ambiguous_hard",
+      "scope": "all",
+      "description": "Query 1 kata ambigu yang muncul di banyak lirik lagu",
+      "relevant_doc_ids": [123, 6809],
+      "expected_songs": ["Maroon 5 - Memories", "Conan Gray - Memories"]
+    },
+    {
+      "query_id": "Q29",
+      "query": "fever dream quiet night",
+      "category": "ambiguous_hard",
+      "scope": "all",
+      "description": "Potongan frasa lirik umum yang perlu disambiguasi (Taylor Swift - Cruel Summer)",
+      "relevant_doc_ids": [24],
+      "expected_songs": ["Taylor Swift - Cruel Summer"]
+    },
+    {
+      "query_id": "Q30",
+      "query": "losing sleep dreaming things",
+      "category": "ambiguous_hard",
+      "scope": "all",
+      "description": "Kata-kata sangat umum di lirik pop (OneRepublic - Counting Stars)",
+      "relevant_doc_ids": [22],
+      "expected_songs": ["OneRepublic - Counting Stars"]
+    }
+  ],
+  "negative_queries": [
+    {
+      "query_id": "N01",
+      "query": "xyzqwerty99999",
+      "description": "Istilah acak di luar vocabulary (OOV)"
+    },
+    {
+      "query_id": "N02",
+      "query": "zxqvkj plmnbv",
+      "description": "Dua kata tidak valid di luar korpus"
+    },
+    {
+      "query_id": "N03",
+      "query": "the and of to in",
+      "description": "Hanya berisi stopwords tanpa judul lagu yang cocok"
+    }
+  ]
+}

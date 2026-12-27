@@ -24,12 +24,15 @@ class TestWebApp(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
-    def test_serves_index_html(self):
+    def test_serves_index_html_with_controls_and_validation(self):
         with self.opener.open(f"{self.base_url}/") as resp:
             self.assertEqual(resp.status, 200)
             html = resp.read().decode("utf-8")
             self.assertIn("Stanza", html)
             self.assertIn("/app.js", html)
+            self.assertIn('id="mode-select"', html)
+            self.assertIn('id="topk-select"', html)
+            self.assertIn('id="search-validation-msg"', html)
 
     def test_api_discover_returns_catalog(self):
         with self.opener.open(f"{self.base_url}/api/discover?count=3") as resp:
@@ -39,14 +42,18 @@ class TestWebApp(unittest.TestCase):
             self.assertGreaterEqual(len(data["top_streams"]), 1)
             self.assertEqual(len(data["random_picks"]), 3)
 
-    def test_api_health(self):
+    def test_api_health_includes_dataset_and_model_metadata(self):
         with self.opener.open(f"{self.base_url}/api/health") as resp:
             self.assertEqual(resp.status, 200)
             data = json.loads(resp.read().decode("utf-8"))
             self.assertEqual(data["status"], "ok")
             self.assertEqual(data["num_docs"], 5)
+            self.assertGreater(data["vocab_size"], 0)
+            self.assertIn("hybrid", data["available_modes"])
+            self.assertIn("bm25", data["available_modes"])
+            self.assertTrue(data["dataset_label"])
 
-    def test_api_search_returns_results(self):
+    def test_api_search_returns_results_and_chart_info(self):
         with self.opener.open(
             f"{self.base_url}/api/search?q=blinded+by+the+lights&mode=hybrid&top_k=3"
         ) as resp:
@@ -54,13 +61,31 @@ class TestWebApp(unittest.TestCase):
             data = json.loads(resp.read().decode("utf-8"))
             self.assertGreaterEqual(data["total"], 1)
             self.assertEqual(data["results"][0]["song_name"], "Blinding Lights")
+            self.assertEqual(data["results"][0]["chart_info"]["peak_position"], 1)
 
-    def test_api_search_empty_query(self):
+    def test_api_search_empty_query_returns_validation_message(self):
         with self.opener.open(f"{self.base_url}/api/search?q=") as resp:
             self.assertEqual(resp.status, 200)
             data = json.loads(resp.read().decode("utf-8"))
             self.assertEqual(data["total"], 0)
             self.assertEqual(data["results"], [])
+            self.assertIn("message", data)
+            self.assertTrue(data["message"])
+
+    def test_api_search_top_k_changes_result_count(self):
+        with self.opener.open(f"{self.base_url}/api/search?q=love+lights+stars&mode=bm25&top_k=1") as resp:
+            data1 = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(data1["total"], 1)
+            self.assertEqual(data1["top_k"], 1)
+
+        with self.opener.open(f"{self.base_url}/api/search?q=love+lights+stars&mode=bm25&top_k=2") as resp:
+            data2 = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(data2["total"], 2)
+            self.assertEqual(data2["top_k"], 2)
+
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.opener.open(f"{self.base_url}/api/search?q=lights&top_k=abc")
+        self.assertEqual(ctx.exception.code, 400)
 
     def test_api_search_invalid_mode_returns_400(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
@@ -90,6 +115,7 @@ class TestWebApp(unittest.TestCase):
             self.assertEqual(data["song_name"], "Blinding Lights")
             self.assertEqual(data["artist_name"], "The Weeknd")
             self.assertIn("blinded by the lights", data["lyrics"])
+            self.assertEqual(data["chart_info"]["peak_position"], 1)
             self.assertNotIn("score", data)
             self.assertNotIn("scores", data)
 

@@ -1,0 +1,2302 @@
+{
+  "timestamp_utc": "2026-12-27T16:05:03.508690+00:00",
+  "git_commit": "b16f4ba",
+  "seed": 42,
+  "qrels_path": "data/eval/queries_qrels.json",
+  "num_positive_queries": 30,
+  "num_negative_queries": 3,
+  "k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "primary_k": 5,
+  "retrieval_config": {
+    "default_mode": "hybrid",
+    "default_scope": "all",
+    "default_top_k": 10,
+    "cli_default_top_k": 5,
+    "max_top_k": 50,
+    "allow_fuzzy": true,
+    "deduplicate_results": true,
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "hybrid_weights": {
+      "phrase": 0.35,
+      "bm25": 0.35,
+      "proximity": 0.2,
+      "fuzzy": 0.1
+    },
+    "field_priority_weights": {
+      "title": 2.5,
+      "artist": 1.2,
+      "lyrics": 1.0
+    },
+    "fuzzy": {
+      "max_candidates": 5,
+      "trigram_pool": 50,
+      "short_term_max_len": 4,
+      "short_term_max_dist": 1,
+      "long_term_max_dist": 2
+    }
+  },
+  "model_summary": {
+    "bm25": {
+      "mode": "bm25",
+      "allow_fuzzy": false,
+      "num_queries": 30,
+      "metrics": {
+        "precision@1": {
+          "mean": 0.4667,
+          "std": 0.4989
+        },
+        "recall@1": {
+          "mean": 0.45,
+          "std": 0.489
+        },
+        "mrr@1": {
+          "mean": 0.4667,
+          "std": 0.4989
+        },
+        "ndcg@1": {
+          "mean": 0.4667,
+          "std": 0.4989
+        },
+        "hit@1": {
+          "mean": 0.4667,
+          "std": 0.4989
+        },
+        "precision@3": {
+          "mean": 0.2222,
+          "std": 0.1792
+        },
+        "recall@3": {
+          "mean": 0.5659,
+          "std": 0.4752
+        },
+        "mrr@3": {
+          "mean": 0.5333,
+          "std": 0.4583
+        },
+        "ndcg@3": {
+          "mean": 0.5323,
+          "std": 0.4613
+        },
+        "hit@3": {
+          "mean": 0.6333,
+          "std": 0.4819
+        },
+        "precision@5": {
+          "mean": 0.1467,
+          "std": 0.1147
+        },
+        "recall@5": {
+          "mean": 0.5873,
+          "std": 0.4599
+        },
+        "mrr@5": {
+          "mean": 0.5417,
+          "std": 0.4507
+        },
+        "ndcg@5": {
+          "mean": 0.5427,
+          "std": 0.4528
+        },
+        "hit@5": {
+          "mean": 0.6667,
+          "std": 0.4714
+        },
+        "precision@10": {
+          "mean": 0.0833,
+          "std": 0.082
+        },
+        "recall@10": {
+          "mean": 0.6135,
+          "std": 0.4618
+        },
+        "mrr@10": {
+          "mean": 0.5417,
+          "std": 0.4507
+        },
+        "ndcg@10": {
+          "mean": 0.5523,
+          "std": 0.4496
+        },
+        "hit@10": {
+          "mean": 0.6667,
+          "std": 0.4714
+        }
+      },
+      "latency_ms": {
+        "mean": 17.68,
+        "median": 2.96,
+        "p95": 73.41
+      }
+    },
+    "phrase": {
+      "mode": "phrase",
+      "allow_fuzzy": false,
+      "num_queries": 30,
+      "metrics": {
+        "precision@1": {
+          "mean": 0.6333,
+          "std": 0.4819
+        },
+        "recall@1": {
+          "mean": 0.5325,
+          "std": 0.4609
+        },
+        "mrr@1": {
+          "mean": 0.6333,
+          "std": 0.4819
+        },
+        "ndcg@1": {
+          "mean": 0.6333,
+          "std": 0.4819
+        },
+        "hit@1": {
+          "mean": 0.6333,
+          "std": 0.4819
+        },
+        "precision@3": {
+          "mean": 0.3,
+          "std": 0.2769
+        },
+        "recall@3": {
+          "mean": 0.6476,
+          "std": 0.4691
+        },
+        "mrr@3": {
+          "mean": 0.65,
+          "std": 0.4682
+        },
+        "ndcg@3": {
+          "mean": 0.6517,
+          "std": 0.4656
+        },
+        "hit@3": {
+          "mean": 0.6667,
+          "std": 0.4714
+        },
+        "precision@5": {
+          "mean": 0.1933,
+          "std": 0.2097
+        },
+        "recall@5": {
+          "mean": 0.6571,
+          "std": 0.4674
+        },
+        "mrr@5": {
+          "mean": 0.65,
+          "std": 0.4682
+        },
+        "ndcg@5": {
+          "mean": 0.6517,
+          "std": 0.4656
+        },
+        "hit@5": {
+          "mean": 0.6667,
+          "std": 0.4714
+        },
+        "precision@10": {
+          "mean": 0.1033,
+          "std": 0.1329
+        },
+        "recall@10": {
+          "mean": 0.6667,
+          "std": 0.4714
+        },
+        "mrr@10": {
+          "mean": 0.65,
+          "std": 0.4682
+        },
+        "ndcg@10": {
+          "mean": 0.6517,
+          "std": 0.4656
+        },
+        "hit@10": {
+          "mean": 0.6667,
+          "std": 0.4714
+        }
+      },
+      "latency_ms": {
+        "mean": 6.44,
+        "median": 1.0,
+        "p95": 22.05
+      }
+    },
+    "proximity": {
+      "mode": "proximity",
+      "allow_fuzzy": false,
+      "num_queries": 30,
+      "metrics": {
+        "precision@1": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "recall@1": {
+          "mean": 0.6325,
+          "std": 0.4427
+        },
+        "mrr@1": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "ndcg@1": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "hit@1": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "precision@3": {
+          "mean": 0.3222,
+          "std": 0.265
+        },
+        "recall@3": {
+          "mean": 0.7143,
+          "std": 0.4426
+        },
+        "mrr@3": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "ndcg@3": {
+          "mean": 0.7307,
+          "std": 0.4408
+        },
+        "hit@3": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "precision@5": {
+          "mean": 0.2067,
+          "std": 0.2032
+        },
+        "recall@5": {
+          "mean": 0.7238,
+          "std": 0.4394
+        },
+        "mrr@5": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "ndcg@5": {
+          "mean": 0.7307,
+          "std": 0.4408
+        },
+        "hit@5": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "precision@10": {
+          "mean": 0.11,
+          "std": 0.13
+        },
+        "recall@10": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "mrr@10": {
+          "mean": 0.7333,
+          "std": 0.4422
+        },
+        "ndcg@10": {
+          "mean": 0.7307,
+          "std": 0.4408
+        },
+        "hit@10": {
+          "mean": 0.7333,
+          "std": 0.4422
+        }
+      },
+      "latency_ms": {
+        "mean": 9.98,
+        "median": 1.06,
+        "p95": 36.46
+      }
+    },
+    "fuzzy": {
+      "mode": "fuzzy",
+      "allow_fuzzy": true,
+      "num_queries": 30,
+      "metrics": {
+        "precision@1": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "recall@1": {
+          "mean": 0.7659,
+          "std": 0.3779
+        },
+        "mrr@1": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "ndcg@1": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "hit@1": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "precision@3": {
+          "mean": 0.3556,
+          "std": 0.2266
+        },
+        "recall@3": {
+          "mean": 0.831,
+          "std": 0.3521
+        },
+        "mrr@3": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "ndcg@3": {
+          "mean": 0.8538,
+          "std": 0.342
+        },
+        "hit@3": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "precision@5": {
+          "mean": 0.2267,
+          "std": 0.1843
+        },
+        "recall@5": {
+          "mean": 0.8405,
+          "std": 0.3449
+        },
+        "mrr@5": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "ndcg@5": {
+          "mean": 0.8538,
+          "std": 0.342
+        },
+        "hit@5": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "precision@10": {
+          "mean": 0.1233,
+          "std": 0.123
+        },
+        "recall@10": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "mrr@10": {
+          "mean": 0.8667,
+          "std": 0.3399
+        },
+        "ndcg@10": {
+          "mean": 0.8611,
+          "std": 0.3391
+        },
+        "hit@10": {
+          "mean": 0.8667,
+          "std": 0.3399
+        }
+      },
+      "latency_ms": {
+        "mean": 30.12,
+        "median": 17.56,
+        "p95": 118.83
+      }
+    },
+    "hybrid_no_fuzzy": {
+      "mode": "hybrid",
+      "allow_fuzzy": false,
+      "num_queries": 30,
+      "metrics": {
+        "precision@1": {
+          "mean": 0.7667,
+          "std": 0.423
+        },
+        "recall@1": {
+          "mean": 0.6492,
+          "std": 0.4277
+        },
+        "mrr@1": {
+          "mean": 0.7667,
+          "std": 0.423
+        },
+        "ndcg@1": {
+          "mean": 0.7667,
+          "std": 0.423
+        },
+        "hit@1": {
+          "mean": 0.7667,
+          "std": 0.423
+        },
+        "precision@3": {
+          "mean": 0.3444,
+          "std": 0.2507
+        },
+        "recall@3": {
+          "mean": 0.7643,
+          "std": 0.4045
+        },
+        "mrr@3": {
+          "mean": 0.7833,
+          "std": 0.4017
+        },
+        "ndcg@3": {
+          "mean": 0.7748,
+          "std": 0.3985
+        },
+        "hit@3": {
+          "mean": 0.8,
+          "std": 0.4
+        },
+        "precision@5": {
+          "mean": 0.22,
+          "std": 0.1956
+        },
+        "recall@5": {
+          "mean": 0.7738,
+          "std": 0.3999
+        },
+        "mrr@5": {
+          "mean": 0.7833,
+          "std": 0.4017
+        },
+        "ndcg@5": {
+          "mean": 0.7748,
+          "std": 0.3985
+        },
+        "hit@5": {
+          "mean": 0.8,
+          "std": 0.4
+        },
+        "precision@10": {
+          "mean": 0.12,
+          "std": 0.1275
+        },
+        "recall@10": {
+          "mean": 0.8,
+          "std": 0.4
+        },
+        "mrr@10": {
+          "mean": 0.7833,
+          "std": 0.4017
+        },
+        "ndcg@10": {
+          "mean": 0.7821,
+          "std": 0.3975
+        },
+        "hit@10": {
+          "mean": 0.8,
+          "std": 0.4
+        }
+      },
+      "latency_ms": {
+        "mean": 23.27,
+        "median": 8.91,
+        "p95": 78.07
+      }
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "allow_fuzzy": true,
+      "num_queries": 30,
+      "metrics": {
+        "precision@1": {
+          "mean": 0.9333,
+          "std": 0.2494
+        },
+        "recall@1": {
+          "mean": 0.8159,
+          "std": 0.3247
+        },
+        "mrr@1": {
+          "mean": 0.9333,
+          "std": 0.2494
+        },
+        "ndcg@1": {
+          "mean": 0.9333,
+          "std": 0.2494
+        },
+        "hit@1": {
+          "mean": 0.9333,
+          "std": 0.2494
+        },
+        "precision@3": {
+          "mean": 0.4,
+          "std": 0.2
+        },
+        "recall@3": {
+          "mean": 0.931,
+          "std": 0.2186
+        },
+        "mrr@3": {
+          "mean": 0.95,
+          "std": 0.1979
+        },
+        "ndcg@3": {
+          "mean": 0.9415,
+          "std": 0.1986
+        },
+        "hit@3": {
+          "mean": 0.9667,
+          "std": 0.1795
+        },
+        "precision@5": {
+          "mean": 0.2533,
+          "std": 0.1707
+        },
+        "recall@5": {
+          "mean": 0.9405,
+          "std": 0.2021
+        },
+        "mrr@5": {
+          "mean": 0.95,
+          "std": 0.1979
+        },
+        "ndcg@5": {
+          "mean": 0.9415,
+          "std": 0.1986
+        },
+        "hit@5": {
+          "mean": 0.9667,
+          "std": 0.1795
+        },
+        "precision@10": {
+          "mean": 0.14,
+          "std": 0.1143
+        },
+        "recall@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mrr@10": {
+          "mean": 0.9537,
+          "std": 0.1804
+        },
+        "ndcg@10": {
+          "mean": 0.9588,
+          "std": 0.1417
+        },
+        "hit@10": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "latency_ms": {
+        "mean": 34.76,
+        "median": 23.69,
+        "p95": 116.13
+      }
+    }
+  },
+  "category_summary": {
+    "bm25": {
+      "exact_phrase": {
+        "precision@1": 0.5,
+        "recall@1": 0.5,
+        "mrr@1": 0.5,
+        "ndcg@1": 0.5,
+        "hit@1": 0.5,
+        "precision@3": 0.2222,
+        "recall@3": 0.5833,
+        "mrr@3": 0.5556,
+        "ndcg@3": 0.5511,
+        "hit@3": 0.6667,
+        "precision@5": 0.1333,
+        "recall@5": 0.5833,
+        "mrr@5": 0.5556,
+        "ndcg@5": 0.5511,
+        "hit@5": 0.6667,
+        "precision@10": 0.0833,
+        "recall@10": 0.6667,
+        "mrr@10": 0.5556,
+        "ndcg@10": 0.5806,
+        "hit@10": 0.6667
+      },
+      "partial_proximity": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      },
+      "typo_fuzzy": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@1": 0.0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@3": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit@5": 0.0,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@10": 0.0
+      },
+      "title_artist": {
+        "precision@1": 0.5,
+        "recall@1": 0.5,
+        "mrr@1": 0.5,
+        "ndcg@1": 0.5,
+        "hit@1": 0.5,
+        "precision@3": 0.2222,
+        "recall@3": 0.6667,
+        "mrr@3": 0.5833,
+        "ndcg@3": 0.6052,
+        "hit@3": 0.6667,
+        "precision@5": 0.1333,
+        "recall@5": 0.6667,
+        "mrr@5": 0.5833,
+        "ndcg@5": 0.6052,
+        "hit@5": 0.6667,
+        "precision@10": 0.0667,
+        "recall@10": 0.6667,
+        "mrr@10": 0.5833,
+        "ndcg@10": 0.6052,
+        "hit@10": 0.6667
+      },
+      "ambiguous_hard": {
+        "precision@1": 0.3333,
+        "recall@1": 0.25,
+        "mrr@1": 0.3333,
+        "ndcg@1": 0.3333,
+        "hit@1": 0.3333,
+        "precision@3": 0.3333,
+        "recall@3": 0.5794,
+        "mrr@3": 0.5278,
+        "ndcg@3": 0.5051,
+        "hit@3": 0.8333,
+        "precision@5": 0.2667,
+        "recall@5": 0.6865,
+        "mrr@5": 0.5694,
+        "ndcg@5": 0.5573,
+        "hit@5": 1.0,
+        "precision@10": 0.1667,
+        "recall@10": 0.7341,
+        "mrr@10": 0.5694,
+        "ndcg@10": 0.5755,
+        "hit@10": 1.0
+      }
+    },
+    "phrase": {
+      "exact_phrase": {
+        "precision@1": 1.0,
+        "recall@1": 0.9167,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3889,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.9866,
+        "hit@3": 1.0,
+        "precision@5": 0.2333,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9866,
+        "hit@5": 1.0,
+        "precision@10": 0.1167,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9866,
+        "hit@10": 1.0
+      },
+      "partial_proximity": {
+        "precision@1": 0.6667,
+        "recall@1": 0.6667,
+        "mrr@1": 0.6667,
+        "ndcg@1": 0.6667,
+        "hit@1": 0.6667,
+        "precision@3": 0.2222,
+        "recall@3": 0.6667,
+        "mrr@3": 0.6667,
+        "ndcg@3": 0.6667,
+        "hit@3": 0.6667,
+        "precision@5": 0.1333,
+        "recall@5": 0.6667,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.6667,
+        "hit@5": 0.6667,
+        "precision@10": 0.0667,
+        "recall@10": 0.6667,
+        "mrr@10": 0.6667,
+        "ndcg@10": 0.6667,
+        "hit@10": 0.6667
+      },
+      "typo_fuzzy": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@1": 0.0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@3": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit@5": 0.0,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@10": 0.0
+      },
+      "title_artist": {
+        "precision@1": 0.6667,
+        "recall@1": 0.6667,
+        "mrr@1": 0.6667,
+        "ndcg@1": 0.6667,
+        "hit@1": 0.6667,
+        "precision@3": 0.2222,
+        "recall@3": 0.6667,
+        "mrr@3": 0.6667,
+        "ndcg@3": 0.6667,
+        "hit@3": 0.6667,
+        "precision@5": 0.1333,
+        "recall@5": 0.6667,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.6667,
+        "hit@5": 0.6667,
+        "precision@10": 0.0667,
+        "recall@10": 0.6667,
+        "mrr@10": 0.6667,
+        "ndcg@10": 0.6667,
+        "hit@10": 0.6667
+      },
+      "ambiguous_hard": {
+        "precision@1": 0.8333,
+        "recall@1": 0.4127,
+        "mrr@1": 0.8333,
+        "ndcg@1": 0.8333,
+        "hit@1": 0.8333,
+        "precision@3": 0.6667,
+        "recall@3": 0.9048,
+        "mrr@3": 0.9167,
+        "ndcg@3": 0.9385,
+        "hit@3": 1.0,
+        "precision@5": 0.4667,
+        "recall@5": 0.9524,
+        "mrr@5": 0.9167,
+        "ndcg@5": 0.9385,
+        "hit@5": 1.0,
+        "precision@10": 0.2667,
+        "recall@10": 1.0,
+        "mrr@10": 0.9167,
+        "ndcg@10": 0.9385,
+        "hit@10": 1.0
+      }
+    },
+    "proximity": {
+      "exact_phrase": {
+        "precision@1": 1.0,
+        "recall@1": 0.9167,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3889,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.9866,
+        "hit@3": 1.0,
+        "precision@5": 0.2333,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9866,
+        "hit@5": 1.0,
+        "precision@10": 0.1167,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9866,
+        "hit@10": 1.0
+      },
+      "partial_proximity": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      },
+      "typo_fuzzy": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@1": 0.0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@3": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit@5": 0.0,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@10": 0.0
+      },
+      "title_artist": {
+        "precision@1": 0.6667,
+        "recall@1": 0.6667,
+        "mrr@1": 0.6667,
+        "ndcg@1": 0.6667,
+        "hit@1": 0.6667,
+        "precision@3": 0.2222,
+        "recall@3": 0.6667,
+        "mrr@3": 0.6667,
+        "ndcg@3": 0.6667,
+        "hit@3": 0.6667,
+        "precision@5": 0.1333,
+        "recall@5": 0.6667,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.6667,
+        "hit@5": 0.6667,
+        "precision@10": 0.0667,
+        "recall@10": 0.6667,
+        "mrr@10": 0.6667,
+        "ndcg@10": 0.6667,
+        "hit@10": 0.6667
+      },
+      "ambiguous_hard": {
+        "precision@1": 1.0,
+        "recall@1": 0.5794,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.6667,
+        "recall@3": 0.9048,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.4667,
+        "recall@5": 0.9524,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.2667,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      }
+    },
+    "fuzzy": {
+      "exact_phrase": {
+        "precision@1": 1.0,
+        "recall@1": 0.9167,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 0.9167,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.9355,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.9167,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9355,
+        "hit@5": 1.0,
+        "precision@10": 0.1167,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9719,
+        "hit@10": 1.0
+      },
+      "partial_proximity": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      },
+      "typo_fuzzy": {
+        "precision@1": 0.6667,
+        "recall@1": 0.6667,
+        "mrr@1": 0.6667,
+        "ndcg@1": 0.6667,
+        "hit@1": 0.6667,
+        "precision@3": 0.2222,
+        "recall@3": 0.6667,
+        "mrr@3": 0.6667,
+        "ndcg@3": 0.6667,
+        "hit@3": 0.6667,
+        "precision@5": 0.1333,
+        "recall@5": 0.6667,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.6667,
+        "hit@5": 0.6667,
+        "precision@10": 0.0667,
+        "recall@10": 0.6667,
+        "mrr@10": 0.6667,
+        "ndcg@10": 0.6667,
+        "hit@10": 0.6667
+      },
+      "title_artist": {
+        "precision@1": 0.6667,
+        "recall@1": 0.6667,
+        "mrr@1": 0.6667,
+        "ndcg@1": 0.6667,
+        "hit@1": 0.6667,
+        "precision@3": 0.2222,
+        "recall@3": 0.6667,
+        "mrr@3": 0.6667,
+        "ndcg@3": 0.6667,
+        "hit@3": 0.6667,
+        "precision@5": 0.1333,
+        "recall@5": 0.6667,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.6667,
+        "hit@5": 0.6667,
+        "precision@10": 0.0667,
+        "recall@10": 0.6667,
+        "mrr@10": 0.6667,
+        "ndcg@10": 0.6667,
+        "hit@10": 0.6667
+      },
+      "ambiguous_hard": {
+        "precision@1": 1.0,
+        "recall@1": 0.5794,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.6667,
+        "recall@3": 0.9048,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.4667,
+        "recall@5": 0.9524,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.2667,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      }
+    },
+    "hybrid_no_fuzzy": {
+      "exact_phrase": {
+        "precision@1": 1.0,
+        "recall@1": 0.9167,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 0.9167,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.9355,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.9167,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9355,
+        "hit@5": 1.0,
+        "precision@10": 0.1167,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9719,
+        "hit@10": 1.0
+      },
+      "partial_proximity": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      },
+      "typo_fuzzy": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@1": 0.0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@3": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit@5": 0.0,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@10": 0.0
+      },
+      "title_artist": {
+        "precision@1": 1.0,
+        "recall@1": 0.9167,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3889,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.2333,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.1167,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      },
+      "ambiguous_hard": {
+        "precision@1": 0.8333,
+        "recall@1": 0.4127,
+        "mrr@1": 0.8333,
+        "ndcg@1": 0.8333,
+        "hit@1": 0.8333,
+        "precision@3": 0.6667,
+        "recall@3": 0.9048,
+        "mrr@3": 0.9167,
+        "ndcg@3": 0.9385,
+        "hit@3": 1.0,
+        "precision@5": 0.4667,
+        "recall@5": 0.9524,
+        "mrr@5": 0.9167,
+        "ndcg@5": 0.9385,
+        "hit@5": 1.0,
+        "precision@10": 0.2667,
+        "recall@10": 1.0,
+        "mrr@10": 0.9167,
+        "ndcg@10": 0.9385,
+        "hit@10": 1.0
+      }
+    },
+    "hybrid": {
+      "exact_phrase": {
+        "precision@1": 1.0,
+        "recall@1": 0.9167,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 0.9167,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.9355,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.9167,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9355,
+        "hit@5": 1.0,
+        "precision@10": 0.1167,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9719,
+        "hit@10": 1.0
+      },
+      "partial_proximity": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      },
+      "typo_fuzzy": {
+        "precision@1": 0.8333,
+        "recall@1": 0.8333,
+        "mrr@1": 0.8333,
+        "ndcg@1": 0.8333,
+        "hit@1": 0.8333,
+        "precision@3": 0.2778,
+        "recall@3": 0.8333,
+        "mrr@3": 0.8333,
+        "ndcg@3": 0.8333,
+        "hit@3": 0.8333,
+        "precision@5": 0.1667,
+        "recall@5": 0.8333,
+        "mrr@5": 0.8333,
+        "ndcg@5": 0.8333,
+        "hit@5": 0.8333,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "mrr@10": 0.8519,
+        "ndcg@10": 0.8835,
+        "hit@10": 1.0
+      },
+      "title_artist": {
+        "precision@1": 1.0,
+        "recall@1": 0.9167,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@1": 1.0,
+        "precision@3": 0.3889,
+        "recall@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@3": 1.0,
+        "precision@5": 0.2333,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit@5": 1.0,
+        "precision@10": 0.1167,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@10": 1.0
+      },
+      "ambiguous_hard": {
+        "precision@1": 0.8333,
+        "recall@1": 0.4127,
+        "mrr@1": 0.8333,
+        "ndcg@1": 0.8333,
+        "hit@1": 0.8333,
+        "precision@3": 0.6667,
+        "recall@3": 0.9048,
+        "mrr@3": 0.9167,
+        "ndcg@3": 0.9385,
+        "hit@3": 1.0,
+        "precision@5": 0.4667,
+        "recall@5": 0.9524,
+        "mrr@5": 0.9167,
+        "ndcg@5": 0.9385,
+        "hit@5": 1.0,
+        "precision@10": 0.2667,
+        "recall@10": 1.0,
+        "mrr@10": 0.9167,
+        "ndcg@10": 0.9385,
+        "hit@10": 1.0
+      }
+    }
+  },
+  "negative_checks": [
+    {
+      "query_id": "N01",
+      "query": "xyzqwerty99999",
+      "description": "Istilah acak di luar vocabulary (OOV)",
+      "returned_count": 0,
+      "passed": true,
+      "latency_ms": 4.24
+    },
+    {
+      "query_id": "N02",
+      "query": "zxqvkj plmnbv",
+      "description": "Dua kata tidak valid di luar korpus",
+      "returned_count": 0,
+      "passed": true,
+      "latency_ms": 5.11
+    },
+    {
+      "query_id": "N03",
+      "query": "the and of to in",
+      "description": "Hanya berisi stopwords tanpa judul lagu yang cocok",
+      "returned_count": 0,
+      "passed": true,
+      "latency_ms": 4.24
+    }
+  ],
+  "failure_examples": {
+    "bm25": [
+      {
+        "query_id": "Q01",
+        "query": "blinded by the lights",
+        "category": "exact_phrase",
+        "expected_songs": [
+          "The Weeknd - Blinding Lights",
+          "Hugh Jackman - From Now On"
+        ],
+        "relevant_doc_ids": [
+          "0",
+          "4340"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 3516,
+            "song": "San Holo - Light",
+            "score": 13.6179
+          },
+          {
+            "doc_id": 5256,
+            "song": "DARA - Bangaranga",
+            "score": 12.1714
+          },
+          {
+            "doc_id": 0,
+            "song": "The Weeknd - Blinding Lights",
+            "score": 12.1302
+          }
+        ],
+        "recall@5": 0.5,
+        "mrr@5": 0.3333
+      },
+      {
+        "query_id": "Q02",
+        "query": "the club isnt the best place to find a lover",
+        "category": "exact_phrase",
+        "expected_songs": [
+          "Ed Sheeran - Shape of You"
+        ],
+        "relevant_doc_ids": [
+          "1"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 7518,
+            "song": "Red Hot Chili Peppers - The Getaway",
+            "score": 14.3152
+          },
+          {
+            "doc_id": 219,
+            "song": "Chappell Roan - Pink Pony Club",
+            "score": 13.5722
+          },
+          {
+            "doc_id": 477,
+            "song": "Kali Uchis - Moonlight",
+            "score": 13.1051
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q03",
+        "query": "weight of the world on your shoulders",
+        "category": "exact_phrase",
+        "expected_songs": [
+          "Jung Kook - Seven"
+        ],
+        "relevant_doc_ids": [
+          "21"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 1631,
+            "song": "Zedd - Happy Now",
+            "score": 16.5864
+          },
+          {
+            "doc_id": 3293,
+            "song": "Justin Bieber - GO BABY",
+            "score": 14.5582
+          },
+          {
+            "doc_id": 1079,
+            "song": "Ariana Grande - Problem",
+            "score": 12.3735
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q13",
+        "query": "blynded lghts",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Weeknd - Blinding Lights"
+        ],
+        "relevant_doc_ids": [
+          "0"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q14",
+        "query": "sweter weathr californa",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Neighbourhood - Sweater Weather"
+        ],
+        "relevant_doc_ids": [
+          "3"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q15",
+        "query": "beleiver fird tirred",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Imagine Dragons - Believer"
+        ],
+        "relevant_doc_ids": [
+          "14"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 1537,
+            "song": "TINI - Cupido",
+            "score": 10.7824
+          },
+          {
+            "doc_id": 700,
+            "song": "Rels B - TU VAS SIN",
+            "score": 8.0538
+          },
+          {
+            "doc_id": 2511,
+            "song": "Bad Bunny - BOOKER T",
+            "score": 7.415
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q16",
+        "query": "espreso slep swet",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Sabrina Carpenter - Espresso"
+        ],
+        "relevant_doc_ids": [
+          "18"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q17",
+        "query": "countng stras losng slep",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "OneRepublic - Counting Stars"
+        ],
+        "relevant_doc_ids": [
+          "22"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 6603,
+            "song": "Apache 207 - Sie ruft",
+            "score": 11.4896
+          },
+          {
+            "doc_id": 6806,
+            "song": "Luciano - Ya Salame",
+            "score": 8.9155
+          },
+          {
+            "doc_id": 5262,
+            "song": "Nina Chuba - Wildberry Lillet",
+            "score": 7.2435
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q18",
+        "query": "bergma smpai selmanya",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Nadhif Basalamah - bergema sampai selamanya"
+        ],
+        "relevant_doc_ids": [
+          "1991"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q19",
+        "query": "as it was",
+        "category": "title_artist",
+        "expected_songs": [
+          "Harry Styles - As It Was"
+        ],
+        "relevant_doc_ids": [
+          "2"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q20",
+        "query": "all of me",
+        "category": "title_artist",
+        "expected_songs": [
+          "John Legend - All of Me",
+          "21 Savage - all of me"
+        ],
+        "relevant_doc_ids": [
+          "137",
+          "4203"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q22",
+        "query": "die with a smile",
+        "category": "title_artist",
+        "expected_songs": [
+          "Lady Gaga - Die With A Smile"
+        ],
+        "relevant_doc_ids": [
+          "7"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 2554,
+            "song": "Martin Garrix - High On Life",
+            "score": 10.9223
+          },
+          {
+            "doc_id": 7,
+            "song": "Lady Gaga - Die With A Smile",
+            "score": 10.5116
+          },
+          {
+            "doc_id": 2448,
+            "song": "Sam Smith - To Die For",
+            "score": 9.9585
+          }
+        ],
+        "recall@5": 1.0,
+        "mrr@5": 0.5
+      },
+      {
+        "query_id": "Q25",
+        "query": "stay",
+        "category": "ambiguous_hard",
+        "expected_songs": [
+          "The Kid LAROI - Stay",
+          "Zedd - Stay",
+          "Kygo - Stay",
+          "Post Malone - Stay",
+          "BTS - Stay",
+          "Rihanna - Stay",
+          "David Guetta - Stay"
+        ],
+        "relevant_doc_ids": [
+          "12",
+          "449",
+          "846",
+          "2184",
+          "4331",
+          "4678",
+          "6651"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 4283,
+            "song": "BTS - Stay Gold",
+            "score": 4.7468
+          },
+          {
+            "doc_id": 846,
+            "song": "Kygo - Stay",
+            "score": 4.7269
+          },
+          {
+            "doc_id": 5447,
+            "song": "Taylor Swift - Stay Stay Stay",
+            "score": 4.7027
+          }
+        ],
+        "recall@5": 0.2857,
+        "mrr@5": 0.5
+      },
+      {
+        "query_id": "Q26",
+        "query": "perfect",
+        "category": "ambiguous_hard",
+        "expected_songs": [
+          "Ed Sheeran - Perfect",
+          "One Direction - Perfect",
+          "Logic - Perfect"
+        ],
+        "relevant_doc_ids": [
+          "9",
+          "1370",
+          "6170"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 3170,
+            "song": "Lady Gaga - Perfect Illusion",
+            "score": 7.9914
+          },
+          {
+            "doc_id": 5324,
+            "song": "Lady Gaga - Perfect Celebrity",
+            "score": 7.8275
+          },
+          {
+            "doc_id": 1370,
+            "song": "One Direction - Perfect",
+            "score": 7.7077
+          }
+        ],
+        "recall@5": 0.3333,
+        "mrr@5": 0.3333
+      },
+      {
+        "query_id": "Q27",
+        "query": "hello",
+        "category": "ambiguous_hard",
+        "expected_songs": [
+          "Adele - Hello",
+          "Pop Smoke - Hello"
+        ],
+        "relevant_doc_ids": [
+          "387",
+          "1462"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 216,
+            "song": "Nirvana - Smells Like Teen Spirit",
+            "score": 9.9718
+          },
+          {
+            "doc_id": 5075,
+            "song": "Alan Walker - The Spectre",
+            "score": 9.3925
+          },
+          {
+            "doc_id": 2035,
+            "song": "Rauw Alejandro - BABY HELLO",
+            "score": 9.2714
+          }
+        ],
+        "recall@5": 0.5,
+        "mrr@5": 0.25
+      },
+      {
+        "query_id": "Q29",
+        "query": "fever dream quiet night",
+        "category": "ambiguous_hard",
+        "expected_songs": [
+          "Taylor Swift - Cruel Summer"
+        ],
+        "relevant_doc_ids": [
+          "24"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 6860,
+            "song": "Lorde - Sober",
+            "score": 17.3144
+          },
+          {
+            "doc_id": 1604,
+            "song": "Alex Warren - FEVER DREAM",
+            "score": 15.3694
+          },
+          {
+            "doc_id": 24,
+            "song": "Taylor Swift - Cruel Summer",
+            "score": 15.2599
+          }
+        ],
+        "recall@5": 1.0,
+        "mrr@5": 0.3333
+      }
+    ],
+    "phrase": [
+      {
+        "query_id": "Q09",
+        "query": "achilles hercules spiderman batman",
+        "category": "partial_proximity",
+        "expected_songs": [
+          "The Chainsmokers - Something Just Like This"
+        ],
+        "relevant_doc_ids": [
+          "28"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q11",
+        "query": "daffodils string cold care",
+        "category": "partial_proximity",
+        "expected_songs": [
+          "Tom Odell - Another Love"
+        ],
+        "relevant_doc_ids": [
+          "17"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q13",
+        "query": "blynded lghts",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Weeknd - Blinding Lights"
+        ],
+        "relevant_doc_ids": [
+          "0"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q14",
+        "query": "sweter weathr californa",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Neighbourhood - Sweater Weather"
+        ],
+        "relevant_doc_ids": [
+          "3"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q15",
+        "query": "beleiver fird tirred",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Imagine Dragons - Believer"
+        ],
+        "relevant_doc_ids": [
+          "14"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q16",
+        "query": "espreso slep swet",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Sabrina Carpenter - Espresso"
+        ],
+        "relevant_doc_ids": [
+          "18"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q17",
+        "query": "countng stras losng slep",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "OneRepublic - Counting Stars"
+        ],
+        "relevant_doc_ids": [
+          "22"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q18",
+        "query": "bergma smpai selmanya",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Nadhif Basalamah - bergema sampai selamanya"
+        ],
+        "relevant_doc_ids": [
+          "1991"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q19",
+        "query": "as it was",
+        "category": "title_artist",
+        "expected_songs": [
+          "Harry Styles - As It Was"
+        ],
+        "relevant_doc_ids": [
+          "2"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q20",
+        "query": "all of me",
+        "category": "title_artist",
+        "expected_songs": [
+          "John Legend - All of Me",
+          "21 Savage - all of me"
+        ],
+        "relevant_doc_ids": [
+          "137",
+          "4203"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q29",
+        "query": "fever dream quiet night",
+        "category": "ambiguous_hard",
+        "expected_songs": [
+          "Taylor Swift - Cruel Summer"
+        ],
+        "relevant_doc_ids": [
+          "24"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 1604,
+            "song": "Alex Warren - FEVER DREAM",
+            "score": 0.25
+          },
+          {
+            "doc_id": 24,
+            "song": "Taylor Swift - Cruel Summer",
+            "score": 0.25
+          },
+          {
+            "doc_id": 4249,
+            "song": "Taylor Swift - Nothing New",
+            "score": 0.25
+          }
+        ],
+        "recall@5": 1.0,
+        "mrr@5": 0.5
+      }
+    ],
+    "proximity": [
+      {
+        "query_id": "Q13",
+        "query": "blynded lghts",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Weeknd - Blinding Lights"
+        ],
+        "relevant_doc_ids": [
+          "0"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q14",
+        "query": "sweter weathr californa",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Neighbourhood - Sweater Weather"
+        ],
+        "relevant_doc_ids": [
+          "3"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q15",
+        "query": "beleiver fird tirred",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Imagine Dragons - Believer"
+        ],
+        "relevant_doc_ids": [
+          "14"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q16",
+        "query": "espreso slep swet",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Sabrina Carpenter - Espresso"
+        ],
+        "relevant_doc_ids": [
+          "18"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q17",
+        "query": "countng stras losng slep",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "OneRepublic - Counting Stars"
+        ],
+        "relevant_doc_ids": [
+          "22"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q18",
+        "query": "bergma smpai selmanya",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Nadhif Basalamah - bergema sampai selamanya"
+        ],
+        "relevant_doc_ids": [
+          "1991"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q19",
+        "query": "as it was",
+        "category": "title_artist",
+        "expected_songs": [
+          "Harry Styles - As It Was"
+        ],
+        "relevant_doc_ids": [
+          "2"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q20",
+        "query": "all of me",
+        "category": "title_artist",
+        "expected_songs": [
+          "John Legend - All of Me",
+          "21 Savage - all of me"
+        ],
+        "relevant_doc_ids": [
+          "137",
+          "4203"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      }
+    ],
+    "fuzzy": [
+      {
+        "query_id": "Q15",
+        "query": "beleiver fird tirred",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Imagine Dragons - Believer"
+        ],
+        "relevant_doc_ids": [
+          "14"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 1537,
+            "song": "TINI - Cupido",
+            "score": 0.3333
+          },
+          {
+            "doc_id": 700,
+            "song": "Rels B - TU VAS SIN",
+            "score": 0.3333
+          },
+          {
+            "doc_id": 2511,
+            "song": "Bad Bunny - BOOKER T",
+            "score": 0.3333
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q17",
+        "query": "countng stras losng slep",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "OneRepublic - Counting Stars"
+        ],
+        "relevant_doc_ids": [
+          "22"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 7801,
+            "song": "Handsome Ghost - Steps",
+            "score": 0.5786
+          },
+          {
+            "doc_id": 6968,
+            "song": "21 Savage - RIP Luv",
+            "score": 0.5786
+          },
+          {
+            "doc_id": 875,
+            "song": "Drake - IDGAF",
+            "score": 0.5786
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q19",
+        "query": "as it was",
+        "category": "title_artist",
+        "expected_songs": [
+          "Harry Styles - As It Was"
+        ],
+        "relevant_doc_ids": [
+          "2"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q20",
+        "query": "all of me",
+        "category": "title_artist",
+        "expected_songs": [
+          "John Legend - All of Me",
+          "21 Savage - all of me"
+        ],
+        "relevant_doc_ids": [
+          "137",
+          "4203"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      }
+    ],
+    "hybrid_no_fuzzy": [
+      {
+        "query_id": "Q13",
+        "query": "blynded lghts",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Weeknd - Blinding Lights"
+        ],
+        "relevant_doc_ids": [
+          "0"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q14",
+        "query": "sweter weathr californa",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "The Neighbourhood - Sweater Weather"
+        ],
+        "relevant_doc_ids": [
+          "3"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q15",
+        "query": "beleiver fird tirred",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Imagine Dragons - Believer"
+        ],
+        "relevant_doc_ids": [
+          "14"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 1537,
+            "song": "TINI - Cupido",
+            "score": 0.0816
+          },
+          {
+            "doc_id": 700,
+            "song": "Rels B - TU VAS SIN",
+            "score": 0.0627
+          },
+          {
+            "doc_id": 2511,
+            "song": "Bad Bunny - BOOKER T",
+            "score": 0.0583
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q16",
+        "query": "espreso slep swet",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Sabrina Carpenter - Espresso"
+        ],
+        "relevant_doc_ids": [
+          "18"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q17",
+        "query": "countng stras losng slep",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "OneRepublic - Counting Stars"
+        ],
+        "relevant_doc_ids": [
+          "22"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 6603,
+            "song": "Apache 207 - Sie ruft",
+            "score": 0.0798
+          },
+          {
+            "doc_id": 6806,
+            "song": "Luciano - Ya Salame",
+            "score": 0.0631
+          },
+          {
+            "doc_id": 5262,
+            "song": "Nina Chuba - Wildberry Lillet",
+            "score": 0.0523
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q18",
+        "query": "bergma smpai selmanya",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Nadhif Basalamah - bergema sampai selamanya"
+        ],
+        "relevant_doc_ids": [
+          "1991"
+        ],
+        "top3_retrieved": [],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q29",
+        "query": "fever dream quiet night",
+        "category": "ambiguous_hard",
+        "expected_songs": [
+          "Taylor Swift - Cruel Summer"
+        ],
+        "relevant_doc_ids": [
+          "24"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 1604,
+            "song": "Alex Warren - FEVER DREAM",
+            "score": 0.2297
+          },
+          {
+            "doc_id": 24,
+            "song": "Taylor Swift - Cruel Summer",
+            "score": 0.1396
+          },
+          {
+            "doc_id": 528,
+            "song": "Teddy Swims - Bad Dreams",
+            "score": 0.0992
+          }
+        ],
+        "recall@5": 1.0,
+        "mrr@5": 0.5
+      }
+    ],
+    "hybrid": [
+      {
+        "query_id": "Q15",
+        "query": "beleiver fird tirred",
+        "category": "typo_fuzzy",
+        "expected_songs": [
+          "Imagine Dragons - Believer"
+        ],
+        "relevant_doc_ids": [
+          "14"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 2201,
+            "song": "PARTYNEXTDOOR - BELIEVE IT",
+            "score": 0.0928
+          },
+          {
+            "doc_id": 1670,
+            "song": "Imanbek - Belly Dancer",
+            "score": 0.0923
+          },
+          {
+            "doc_id": 6548,
+            "song": "Belly - Belly, The Weeknd",
+            "score": 0.0921
+          }
+        ],
+        "recall@5": 0.0,
+        "mrr@5": 0.0
+      },
+      {
+        "query_id": "Q29",
+        "query": "fever dream quiet night",
+        "category": "ambiguous_hard",
+        "expected_songs": [
+          "Taylor Swift - Cruel Summer"
+        ],
+        "relevant_doc_ids": [
+          "24"
+        ],
+        "top3_retrieved": [
+          {
+            "doc_id": 1604,
+            "song": "Alex Warren - FEVER DREAM",
+            "score": 0.2297
+          },
+          {
+            "doc_id": 24,
+            "song": "Taylor Swift - Cruel Summer",
+            "score": 0.1396
+          },
+          {
+            "doc_id": 528,
+            "song": "Teddy Swims - Bad Dreams",
+            "score": 0.0992
+          }
+        ],
+        "recall@5": 1.0,
+        "mrr@5": 0.5
+      }
+    ]
+  }
+}

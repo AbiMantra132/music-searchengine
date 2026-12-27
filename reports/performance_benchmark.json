@@ -1,0 +1,117 @@
+{
+  "timestamp_utc": "2026-12-27T16:04:59.735020+00:00",
+  "git_commit": "b16f4ba",
+  "corpus": {
+    "num_docs": 7802,
+    "vocab_size": 52029,
+    "trigram_size": 8905,
+    "avgdl": 240.94
+  },
+  "index_load_ms": 939.44,
+  "cold_hybrid_query_ms": 630.86,
+  "warm_query_latency": {
+    "bm25": {
+      "runs": 90,
+      "mean_ms": 17.69,
+      "p50_ms": 2.7,
+      "p95_ms": 76.81,
+      "min_ms": 0.0,
+      "max_ms": 130.38
+    },
+    "phrase": {
+      "runs": 90,
+      "mean_ms": 5.67,
+      "p50_ms": 0.95,
+      "p95_ms": 21.75,
+      "min_ms": 0.0,
+      "max_ms": 44.27
+    },
+    "proximity": {
+      "runs": 90,
+      "mean_ms": 8.0,
+      "p50_ms": 1.01,
+      "p95_ms": 35.01,
+      "min_ms": 0.0,
+      "max_ms": 77.77
+    },
+    "fuzzy": {
+      "runs": 90,
+      "mean_ms": 26.93,
+      "p50_ms": 16.33,
+      "p95_ms": 115.67,
+      "min_ms": 0.0,
+      "max_ms": 143.54
+    },
+    "hybrid_no_fuzzy": {
+      "runs": 90,
+      "mean_ms": 21.72,
+      "p50_ms": 8.11,
+      "p95_ms": 78.91,
+      "min_ms": 4.16,
+      "max_ms": 124.73
+    },
+    "hybrid": {
+      "runs": 90,
+      "mean_ms": 34.8,
+      "p50_ms": 23.19,
+      "p95_ms": 123.64,
+      "min_ms": 4.6,
+      "max_ms": 238.83
+    }
+  },
+  "search_memory_mb": {
+    "current": 184.45,
+    "peak": 300.69
+  },
+  "disk_sizes_mb": {
+    "raw_dataset_csv": 16.522,
+    "documents_json": 33.869,
+    "positional_index_json": 38.365,
+    "trigram_index_json": 5.149,
+    "doc_stats_json": 0.095,
+    "total_index_mb": 77.478
+  },
+  "indexing_summary": {
+    "timings_seconds": {
+      "ingestion": 4.545,
+      "positional_index": 184.569,
+      "trigram_index": 2.173,
+      "doc_stats": 1.427,
+      "total_indexing": 192.714,
+      "reload_from_disk_ms": 1099.39
+    },
+    "indexing_peak_memory_mb": 189.4,
+    "ingestion": {
+      "source_path": "C:\\Users\\Adit\\Desktop\\UAS IR\\data/raw/data.csv",
+      "encoding": "utf-8",
+      "columns": [
+        "artist and title",
+        "wks",
+        "t10",
+        "pk",
+        "x?",
+        "PkStreams",
+        "total",
+        "artist name",
+        "song name",
+        "lyrics"
+      ],
+      "required_text_columns": [
+        "artist name",
+        "song name",
+        "lyrics"
+      ],
+      "deduplicate_on": [
+        "artist name",
+        "song name"
+      ],
+      "raw_rows": 8058,
+      "after_dropna": 8042,
+      "missing_or_empty_removed": 16,
+      "exact_duplicates_removed": 0,
+      "song_duplicates_removed": 240,
+      "total_duplicates_removed": 240,
+      "final_docs": 7802
+    }
+  }
+}
